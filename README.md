@@ -1,0 +1,30 @@
+# DevInsight AI Lite — Week 1: Python Foundations & Issue Processor
+
+**Student Name:** nawar ammar
+**GitHub Username:** nwarshafut-collab
+
+## Project Overview
+A modular Python command-line utility that loads software issue records from JSON, validates input data, detects duplicates and malformed entries, supports fast ID and keyword search, sorts issues by priority, and prints a summary report.
+
+## Project Structure
+- `src/models.py`: Defines the `Issue` class.
+- `src/processor.py`: Contains validation, indexing, search, sorting, and summary functions.
+- `src/main.py`: Entry point handling input/output and workflow execution.
+- `sample-data/issues.json`: Sample dataset containing both valid and intentionally invalid records for testing.
+
+## Setup & Run Instructions
+1. Create a virtual environment:
+   ```bash
+   python -m venv venv
+   ```
+2. Activate the virtual environment:
+   - **Windows:** `venv\Scripts\activate`
+   - **macOS/Linux:** `source venv/bin/activate`
+3. Run the application:
+   ```bash
+   python src/main.py
+   ```
+
+## Time Complexity (Big-O) Note
+- **Lookup by Issue ID (`search_by_id`):** Runs in **$O(1)$** average time complexity because issues are indexed into a Python `dict` (hash table) keyed by `issue_id`, avoiding an $O(n)$ linear scan over the list.
+- **Duplicate Detection (`load_and_validate_issues`):** Uses a Python `set` (`seen_ids`) to check for duplicate IDs in **$O(1)$** average time per record, resulting in **$O(n)$** overall validation time.
