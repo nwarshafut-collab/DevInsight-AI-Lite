@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ISS-101",
+    "title": "Login button fails on Safari mobile",
+    "priority": "High",
+    "status": "Open"
+  },
+  {
+    "id": "ISS-102",
+    "title": "Update footer copyright year to 2026",
+    "priority": "Low",
+    "status": "Closed"
+  },
+  {
+    "id": "ISS-103",
+    "title": "Database connection timeout under heavy load",
+    "priority": "High",
+    "status": "Open"
+  },
+  {
+    "id": "ISS-104",
+    "title": "Fix typo in user profile settings page",
+    "priority": "Medium",
+    "status": "Open"
+  },
+  {
+    "id": "ISS-101",
+    "title": "Duplicate ID test record",
+    "priority": "Medium",
+    "status": "Open"
+  },
+  {
+    "id": "ISS-105",
+    "title": "",
+    "priority": "High",
+    "status": "Open"
+  },
+  {
+    "id": "ISS-106",
+    "title": "Invalid priority value test",
+    "priority": "Urgent",
+    "status": "Open"
+  }
+]
