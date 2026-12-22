@@ -26,5 +26,13 @@ A modular Python command-line utility that loads software issue records from JSO
    ```
 
 ## Time Complexity (Big-O) Note
-- **Lookup by Issue ID (`search_by_id`):** Runs in **$O(1)$** average time complexity because issues are indexed into a Python `dict` (hash table) keyed by `issue_id`, avoiding an $O(n)$ linear scan over the list.
+- **Lookup by Issue ID (`search_by_id`):** Runs in **$O(1)$** average time complexity because issues are indexed into a Python `dict`
+
+## Week 2: Requirements and System Design
+- **Software Requirements Specification (SRS):** [docs/SRS.md](docs/SRS.md)
+- **Prioritized Product Backlog & User Stories:** [docs/backlog.md](docs/backlog.md)
+- **Entity-Relationship Diagram (ERD):** [docs/erd.md](docs/erd.md)
+- **System Architecture & Use-Case View:** [docs/architecture.md](docs/architecture.md)
+- **GitHub Project Board:** https://github.com/users/nwarshafut-collab/projects/1
+-  (hash table) keyed by `issue_id`, avoiding an $O(n)$ linear scan over the list.
 - **Duplicate Detection (`load_and_validate_issues`):** Uses a Python `set` (`seen_ids`) to check for duplicate IDs in **$O(1)$** average time per record, resulting in **$O(n)$** overall validation time.
