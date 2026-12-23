@@ -1,0 +1,4 @@
+{% macro status_badge(status) -%}{{ STATUS_LABELS.get(status, status) }}{%- endmacro %}
+{% macro priority_badge(priority) -%}{{ PRIORITY_LABELS.get(priority, priority) }}{%- endmacro %}
+{% macro category_badge(category) -%}{{ CATEGORY_LABELS.get(category, category) }}{%- endmacro %}
+{% macro field_error(errors, name) -%}{% if errors and errors.get(name) %}{{ errors.get(name) }}{% endif %}{%- endmacro %}
