@@ -42,3 +42,8 @@ A modular Python command-line utility that loads software issue records from JSO
 - **Backend Application:** `app/` (`main.py`, `database.py`, `models.py`, `schemas.py`, `errors.py`, `routers/`, `services/`)
 - **Demo Seeding Script:** `scripts/seed_demo.py` (`python -m scripts.seed_demo --reset`)
 - **Dependencies:** [requirements.txt](requirements.txt)
+
+## Week 4: Full-Stack Web Application
+- **Server-Rendered Pages (Jinja2 & Bootstrap 5):** Dashboard (`/`), Issues List & Filters (`/issues`), Issue Detail & Live Comments (`/issues/{id}`), Issue Form (`/issues/new`), and Projects (`/projects`).
+- **Frontend Assets:** `app/templates/`, `app/static/css/app.css`, `app/static/js/` (`api.js`, `dashboard.js`, `issue_detail.js`, `issue_form.js`).
+- **Page Router & Templating:** `app/routers/pages.py`, `app/templating.py`.
