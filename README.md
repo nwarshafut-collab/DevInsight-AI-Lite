@@ -36,3 +36,9 @@ A modular Python command-line utility that loads software issue records from JSO
 - **GitHub Project Board:** https://github.com/users/nwarshafut-collab/projects/1
 -  (hash table) keyed by `issue_id`, avoiding an $O(n)$ linear scan over the list.
 - **Duplicate Detection (`load_and_validate_issues`):** Uses a Python `set` (`seen_ids`) to check for duplicate IDs in **$O(1)$** average time per record, resulting in **$O(n)$** overall validation time.
+
+## Week 3: Backend API & Relational Database
+- **API & Database Documentation:** [docs/week03-api-docs.md](docs/week03-api-docs.md)
+- **Backend Application:** `app/` (`main.py`, `database.py`, `models.py`, `schemas.py`, `errors.py`, `routers/`, `services/`)
+- **Demo Seeding Script:** `scripts/seed_demo.py` (`python -m scripts.seed_demo --reset`)
+- **Dependencies:** [requirements.txt](requirements.txt)
