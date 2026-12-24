@@ -1,0 +1,127 @@
+{
+  "model": "logistic_regression",
+  "sklearn_version": "1.10.0",
+  "total_rows": 800,
+  "train_rows": 640,
+  "test_rows": 160,
+  "random_state": 42,
+  "labels": [
+    "bug",
+    "documentation",
+    "feature",
+    "performance",
+    "security"
+  ],
+  "cross_validation": {
+    "baseline_most_frequent": {
+      "macro_f1": 0.1091,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.375
+    },
+    "naive_bayes": {
+      "macro_f1": 1.0,
+      "macro_f1_std": 0.0,
+      "accuracy": 1.0
+    },
+    "logistic_regression": {
+      "macro_f1": 1.0,
+      "macro_f1_std": 0.0,
+      "accuracy": 1.0
+    },
+    "linear_svm": {
+      "macro_f1": 1.0,
+      "macro_f1_std": 0.0,
+      "accuracy": 1.0
+    }
+  },
+  "baseline_test": {
+    "accuracy": 0.375,
+    "macro_f1": 0.1091
+  },
+  "test": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "classification_report": {
+      "bug": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 60.0
+      },
+      "documentation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 20.0
+      },
+      "feature": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 40.0
+      },
+      "performance": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 20.0
+      },
+      "security": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 20.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 160.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 160.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        20,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        40,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        20
+      ]
+    ]
+  }
+}

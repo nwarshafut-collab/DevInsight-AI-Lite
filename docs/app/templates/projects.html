@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_badges.html" import field_error %}
+{% block title %}Projects | DevInsight AI Lite{% endblock %}
+{% block content %}
+Projects
+
+KeyNameDescriptionCreated{% for p in projects %}{{ p.key }}{{ p.name }}{{ p.description }}{{ p.created_at | datetime }}{% else %}No projects yet.{% endfor %}
+Add a project
+
+Key{{ field_error(errors, 'key') }}
+Name{{ field_error(errors, 'name') }}
+Description{{ form.get('description', '') }}
+Create project
+
+
+
+{% endblock %}

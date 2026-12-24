@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_badges.html" import status_badge, priority_badge, category_badge %}
+{% block title %}Issues | DevInsight AI Lite{% endblock %}
+{% block content %}
+
+Issues ({{ total }})
+New issue
+
+
+
+Search
+ProjectAll{% for p in projects %}<option value="{{ p.id }}" {{ 'selected' if filters.project_id == p.id|string }}>{{ p.key }}{% endfor %}
+StatusAll{% for val, lbl in STATUS_LABELS.items() %}<option value="{{ val }}" {{ 'selected' if filters.status == val }}>{{ lbl }}{% endfor %}
+PriorityAll{% for val, lbl in PRIORITY_LABELS.items() %}<option value="{{ val }}" {{ 'selected' if filters.priority == val }}>{{ lbl }}{% endfor %}
+ApplyClear
+
+
+IDTitleProjectCategoryPriorityStatusAssigneeUpdated{% for issue in issues %}#{{ issue.id }}{{ issue.title }}{{ issue.project.key }}{{ category_badge(issue.category) }}{{ priority_badge(issue.priority) }}{{ status_badge(issue.status) }}{{ issue.assignee.full_name if issue.assignee else 'Unassigned' }}{{ issue.updated_at | datetime }}{% else %}No issues match these filters.{% endfor %}
+{% set start = filters.offset + 1 if total > 0 else 0 %}{% set end = [filters.offset + issues|length, total] | min %}
+Showing {{ start }} to {{ end }} of {{ total }}
+
+{% if filters.offset > 0 %}Previous{% endif %}
+{% if filters.offset + filters.limit < total %}Next{% endif %}
+
+
+{% endblock %}

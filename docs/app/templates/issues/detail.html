@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_badges.html" import status_badge, priority_badge, category_badge %}
+{% block title %}#{{ issue.id }} {{ issue.title }} | DevInsight AI Lite{% endblock %}
+{% block content %}
+Issues#{{ issue.id }}
+
+{{ issue.title }}{{ status_badge(issue.status) }}{{ priority_badge(issue.priority) }}{{ category_badge(issue.category) }}
+EditDelete
+
+
+
+Description{{ issue.description or 'No description provided.' }}
+Comments
+
+Comment as{% for u in users %}{{ u.full_name }}{% endfor %}
+Comment
+Add comment
+
+{% for c in comments %}{{ c.author.full_name }} • {{ c.created_at | datetime }}{{ c.body }}{% else %}No comments yet.{% endfor %}
+
+
+
+Change status{% for ns in transitions %}Move to {{ STATUS_LABELS.get(ns, ns) }}{% endfor %}
+DetailsProject{{ issue.project.key }}Reported by{{ issue.reporter.full_name }}Assignee{{ issue.assignee.full_name if issue.assignee else 'Unassigned' }}Created{{ issue.created_at | datetime }}Updated{{ issue.updated_at | datetime }}
+
+
+{% endblock %}
+{% block scripts %}{% endblock %}

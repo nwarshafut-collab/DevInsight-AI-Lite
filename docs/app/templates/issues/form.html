@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_badges.html" import field_error %}
+{% block title %}{{ 'Edit issue #' ~ issue.id if issue else 'New issue' }} | DevInsight AI Lite{% endblock %}
+{% block content %}
+Issues{{ 'Edit #' ~ issue.id if issue else 'New issue' }}
+{{ 'Edit issue #' ~ issue.id if issue else 'Report a new issue' }}
+
+{% if not issue %}
+
+ProjectChoose a project{% for p in projects %}<option value="{{ p.id }}" {{ 'selected' if form.get('project_id') == p.id|string }}>{{ p.key }}: {{ p.name }}{% endfor %}{{ field_error(errors, 'project_id') }}
+Reported byChoose a person{% for u in users %}<option value="{{ u.id }}" {{ 'selected' if form.get('reporter_id') == u.id|string }}>{{ u.full_name }}{% endfor %}{{ field_error(errors, 'reporter_id') }}
+
+{% endif %}
+Title3 to 150 characters. {{ field_error(errors, 'title') }}
+Description{{ form.get('description', '') }}{{ field_error(errors, 'description') }}
+
+Category{% for val, lbl in CATEGORY_LABELS.items() %}<option value="{{ val }}" {{ 'selected' if form.get('category', 'bug') == val }}>{{ lbl }}{% endfor %}
+Priority{% for val, lbl in PRIORITY_LABELS.items() %}<option value="{{ val }}" {{ 'selected' if form.get('priority', 'medium') == val }}>{{ lbl }}{% endfor %}
+AssigneeUnassigned{% for u in users %}<option value="{{ u.id }}" {{ 'selected' if form.get('assignee_id') == u.id|string }}>{{ u.full_name }}{% endfor %}
+
+{{ 'Save changes' if issue else 'Create issue' }}Cancel
+
+{% endblock %}
+{% block scripts %}{% endblock %}

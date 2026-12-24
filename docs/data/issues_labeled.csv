@@ -1,0 +1,801 @@
+id,title,description,category
+1,Keyword search lags on long descriptions (case #033),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 132.,performance
+2,Export dashboard summary as PDF (case #075),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 124.,feature
+3,SQL injection risk in raw search query (case #074),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 123.,security
+4,Add dark mode toggle to navbar (case #191),Users working at night would like a dark theme switch saved in local storage. Observed in module build 140.,feature
+5,Document allowed issue status transitions (case #048),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 147.,documentation
+6,Stored XSS in issue comment body (case #032),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 131.,security
+7,Allow filtering issues by date range (case #059),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 108.,feature
+8,Add example curl commands for creating issues (case #050),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 149.,documentation
+9,Add dark mode toggle to navbar (case #151),Users working at night would like a dark theme switch saved in local storage. Observed in module build 100.,feature
+10,Slow startup when seeding demo records (case #074),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 123.,performance
+11,Add dark mode toggle to navbar (case #196),Users working at night would like a dark theme switch saved in local storage. Observed in module build 145.,feature
+12,Add example curl commands for creating issues (case #045),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 144.,documentation
+13,Slow startup when seeding demo records (case #089),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 138.,performance
+14,Add email notifications when assigned (case #038),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 137.,feature
+15,Form loses description on validation error (case #025),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 124.,bug
+16,High memory usage during CSV export (case #092),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 141.,performance
+17,Status badge shows wrong color (case #178),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 127.,bug
+18,Allow filtering issues by date range (case #079),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 128.,feature
+19,Add dark mode toggle to navbar (case #041),Users working at night would like a dark theme switch saved in local storage. Observed in module build 140.,feature
+20,Login fails after session timeout (case #106),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 105.,bug
+21,Allow filtering issues by date range (case #099),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 148.,feature
+22,Pagination Next link skips page two (case #089),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 138.,bug
+23,Update API docs with pagination parameters (case #016),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 115.,documentation
+24,Support bulk status update on issues list (case #122),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 121.,feature
+25,Login fails after session timeout (case #201),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 100.,bug
+26,Export button crashes on empty filter (case #202),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 101.",bug
+27,Export dashboard summary as PDF (case #190),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 139.,feature
+28,Export button crashes on empty filter (case #232),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 131.",bug
+29,Form loses description on validation error (case #240),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 139.,bug
+30,Support bulk status update on issues list (case #077),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 126.,feature
+31,Form loses description on validation error (case #065),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 114.,bug
+32,Optimize N+1 queries on issues list page (case #035),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 134.,performance
+33,Dashboard loads slowly with 10000 issues (case #031),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 130.,performance
+34,Form loses description on validation error (case #230),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 129.,bug
+35,Password reset link never expires (case #045),Old password reset tokens remain valid even after the user changes their password. Observed in module build 144.,security
+36,Document allowed issue status transitions (case #013),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 112.,documentation
+37,Session ID is not rotated after login (case #011),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 110.",security
+38,Export button crashes on empty filter (case #237),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 136.",bug
+39,Add Windows setup instructions to README (case #032),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 131.,documentation
+40,Add example curl commands for creating issues (case #080),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 129.,documentation
+41,Export button crashes on empty filter (case #222),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 121.",bug
+42,Export dashboard summary as PDF (case #145),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 144.,feature
+43,Export dashboard summary as PDF (case #200),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 149.,feature
+44,High memory usage during CSV export (case #032),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 131.,performance
+45,Export dashboard summary as PDF (case #030),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 129.,feature
+46,Login fails after session timeout (case #281),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 130.,bug
+47,Add email notifications when assigned (case #003),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 102.,feature
+48,Export button crashes on empty filter (case #192),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 141.",bug
+49,Support bulk status update on issues list (case #102),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 101.,feature
+50,Support bulk status update on issues list (case #017),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 116.,feature
+51,Pagination Next link skips page two (case #079),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 128.,bug
+52,Status badge shows wrong color (case #213),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 112.,bug
+53,Add example curl commands for creating issues (case #075),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 124.,documentation
+54,Allow filtering issues by date range (case #084),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 133.,feature
+55,High memory usage during CSV export (case #037),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 136.,performance
+56,Support bulk status update on issues list (case #092),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 141.,feature
+57,Add Windows setup instructions to README (case #057),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 106.,documentation
+58,Dashboard loads slowly with 10000 issues (case #051),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 100.,performance
+59,Support bulk status update on issues list (case #002),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 101.,feature
+60,Login fails after session timeout (case #151),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 100.,bug
+61,SQL injection risk in raw search query (case #039),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 138.,security
+62,Export button crashes on empty filter (case #037),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 136.",bug
+63,Document allowed issue status transitions (case #003),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 102.,documentation
+64,Login fails after session timeout (case #186),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 135.,bug
+65,Status badge shows wrong color (case #173),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 122.,bug
+66,Login fails after session timeout (case #181),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 130.,bug
+67,Status badge shows wrong color (case #093),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 142.,bug
+68,Form loses description on validation error (case #010),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 109.,bug
+69,Add email notifications when assigned (case #058),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 107.,feature
+70,Login fails after session timeout (case #051),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 100.,bug
+71,Allow filtering issues by date range (case #164),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 113.,feature
+72,Form loses description on validation error (case #075),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 124.,bug
+73,Add Windows setup instructions to README (case #067),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 116.,documentation
+74,Pagination Next link skips page two (case #014),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 113.,bug
+75,Slow startup when seeding demo records (case #039),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 138.,performance
+76,Form loses description on validation error (case #175),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 124.,bug
+77,Optimize N+1 queries on issues list page (case #070),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 119.,performance
+78,Password reset link never expires (case #040),Old password reset tokens remain valid even after the user changes their password. Observed in module build 139.,security
+79,Add email notifications when assigned (case #103),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 102.,feature
+80,Support bulk status update on issues list (case #152),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 101.,feature
+81,Status badge shows wrong color (case #278),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 127.,bug
+82,Login fails after session timeout (case #266),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 115.,bug
+83,Export dashboard summary as PDF (case #060),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 109.,feature
+84,Session ID is not rotated after login (case #076),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 125.",security
+85,Add dark mode toggle to navbar (case #021),Users working at night would like a dark theme switch saved in local storage. Observed in module build 120.,feature
+86,Fix broken ERD link in architecture docs (case #029),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 128.,documentation
+87,Status badge shows wrong color (case #233),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 132.,bug
+88,Keyword search lags on long descriptions (case #083),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 132.,performance
+89,Export dashboard summary as PDF (case #135),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 134.,feature
+90,Support bulk status update on issues list (case #057),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 106.,feature
+91,Slow startup when seeding demo records (case #004),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 103.,performance
+92,Unauthorized user can delete any issue (case #008),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 107.,security
+93,Pagination Next link skips page two (case #214),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 113.,bug
+94,Update API docs with pagination parameters (case #041),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 140.,documentation
+95,Add example curl commands for creating issues (case #090),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 139.,documentation
+96,Status badge shows wrong color (case #248),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 147.,bug
+97,Pagination Next link skips page two (case #009),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 108.,bug
+98,Export dashboard summary as PDF (case #055),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 104.,feature
+99,Pagination Next link skips page two (case #029),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 128.,bug
+100,Keyword search lags on long descriptions (case #048),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 147.,performance
+101,Add Windows setup instructions to README (case #047),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 146.,documentation
+102,Add email notifications when assigned (case #098),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 147.,feature
+103,Export dashboard summary as PDF (case #195),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 144.,feature
+104,SQL injection risk in raw search query (case #024),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 123.,security
+105,Add dark mode toggle to navbar (case #026),Users working at night would like a dark theme switch saved in local storage. Observed in module build 125.,feature
+106,Login fails after session timeout (case #011),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 110.,bug
+107,Unauthorized user can delete any issue (case #088),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 137.,security
+108,Add dark mode toggle to navbar (case #086),Users working at night would like a dark theme switch saved in local storage. Observed in module build 135.,feature
+109,Add email notifications when assigned (case #123),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 122.,feature
+110,Form loses description on validation error (case #265),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 114.,bug
+111,Update API docs with pagination parameters (case #006),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 105.,documentation
+112,Pagination Next link skips page two (case #174),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 123.,bug
+113,Export dashboard summary as PDF (case #105),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 104.,feature
+114,Document allowed issue status transitions (case #038),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 137.,documentation
+115,Fix broken ERD link in architecture docs (case #054),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 103.,documentation
+116,Status badge shows wrong color (case #263),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 112.,bug
+117,Add Windows setup instructions to README (case #027),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 126.,documentation
+118,Pagination Next link skips page two (case #059),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 108.,bug
+119,SQL injection risk in raw search query (case #084),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 133.,security
+120,Add email notifications when assigned (case #178),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 127.,feature
+121,Keyword search lags on long descriptions (case #073),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 122.,performance
+122,Pagination Next link skips page two (case #034),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 133.,bug
+123,Add email notifications when assigned (case #138),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 137.,feature
+124,Pagination Next link skips page two (case #024),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 123.,bug
+125,Unauthorized user can delete any issue (case #023),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 122.,security
+126,Login fails after session timeout (case #111),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 110.,bug
+127,Status badge shows wrong color (case #018),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 117.,bug
+128,Pagination Next link skips page two (case #199),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 148.,bug
+129,Document allowed issue status transitions (case #088),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 137.,documentation
+130,Document allowed issue status transitions (case #008),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 107.,documentation
+131,Support bulk status update on issues list (case #182),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 131.,feature
+132,Session ID is not rotated after login (case #091),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 140.",security
+133,Unauthorized user can delete any issue (case #078),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 127.,security
+134,Status badge shows wrong color (case #163),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 112.,bug
+135,Status badge shows wrong color (case #043),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 142.,bug
+136,High memory usage during CSV export (case #027),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 126.,performance
+137,Pagination Next link skips page two (case #264),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 113.,bug
+138,Pagination Next link skips page two (case #149),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 148.,bug
+139,Unauthorized user can delete any issue (case #083),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 132.,security
+140,Optimize N+1 queries on issues list page (case #025),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 124.,performance
+141,Session ID is not rotated after login (case #051),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 100.",security
+142,High memory usage during CSV export (case #002),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 101.,performance
+143,Support bulk status update on issues list (case #132),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 131.,feature
+144,Add dark mode toggle to navbar (case #181),Users working at night would like a dark theme switch saved in local storage. Observed in module build 130.,feature
+145,Support bulk status update on issues list (case #012),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 111.,feature
+146,Export dashboard summary as PDF (case #115),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 114.,feature
+147,Status badge shows wrong color (case #138),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 137.,bug
+148,Password reset link never expires (case #005),Old password reset tokens remain valid even after the user changes their password. Observed in module build 104.,security
+149,Export dashboard summary as PDF (case #070),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 119.,feature
+150,Dashboard loads slowly with 10000 issues (case #026),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 125.,performance
+151,Add email notifications when assigned (case #118),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 117.,feature
+152,Password reset link never expires (case #090),Old password reset tokens remain valid even after the user changes their password. Observed in module build 139.,security
+153,Session ID is not rotated after login (case #021),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 120.",security
+154,Password reset link never expires (case #015),Old password reset tokens remain valid even after the user changes their password. Observed in module build 114.,security
+155,Export button crashes on empty filter (case #242),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 141.",bug
+156,Login fails after session timeout (case #006),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 105.,bug
+157,Form loses description on validation error (case #150),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 149.,bug
+158,Stored XSS in issue comment body (case #062),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 111.,security
+159,Status badge shows wrong color (case #273),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 122.,bug
+160,Support bulk status update on issues list (case #087),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 136.,feature
+161,Session ID is not rotated after login (case #036),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 135.",security
+162,Dashboard loads slowly with 10000 issues (case #021),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 120.,performance
+163,Form loses description on validation error (case #120),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 119.,bug
+164,Export dashboard summary as PDF (case #110),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 109.,feature
+165,Form loses description on validation error (case #085),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 134.,bug
+166,Stored XSS in issue comment body (case #097),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 146.,security
+167,Document allowed issue status transitions (case #068),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 117.,documentation
+168,Export button crashes on empty filter (case #017),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 116.",bug
+169,Unauthorized user can delete any issue (case #003),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 102.,security
+170,Form loses description on validation error (case #040),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 139.,bug
+171,Status badge shows wrong color (case #238),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 137.,bug
+172,Support bulk status update on issues list (case #007),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 106.,feature
+173,Support bulk status update on issues list (case #082),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 131.,feature
+174,Pagination Next link skips page two (case #294),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 143.,bug
+175,Unauthorized user can delete any issue (case #028),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 127.,security
+176,Pagination Next link skips page two (case #139),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 138.,bug
+177,Update API docs with pagination parameters (case #096),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 145.,documentation
+178,Login fails after session timeout (case #086),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 135.,bug
+179,SQL injection risk in raw search query (case #079),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 128.,security
+180,Fix broken ERD link in architecture docs (case #079),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 128.,documentation
+181,Keyword search lags on long descriptions (case #013),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 112.,performance
+182,Optimize N+1 queries on issues list page (case #050),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 149.,performance
+183,Add example curl commands for creating issues (case #065),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 114.,documentation
+184,Pagination Next link skips page two (case #189),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 138.,bug
+185,Add Windows setup instructions to README (case #007),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 106.,documentation
+186,Allow filtering issues by date range (case #184),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 133.,feature
+187,Form loses description on validation error (case #125),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 124.,bug
+188,Add email notifications when assigned (case #153),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 102.,feature
+189,Keyword search lags on long descriptions (case #003),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 102.,performance
+190,Add Windows setup instructions to README (case #062),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 111.,documentation
+191,Support bulk status update on issues list (case #177),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 126.,feature
+192,Allow filtering issues by date range (case #094),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 143.,feature
+193,Export button crashes on empty filter (case #257),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 106.",bug
+194,Allow filtering issues by date range (case #104),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 103.,feature
+195,Login fails after session timeout (case #191),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 140.,bug
+196,Login fails after session timeout (case #041),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 140.,bug
+197,Allow filtering issues by date range (case #034),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 133.,feature
+198,Login fails after session timeout (case #141),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 140.,bug
+199,Add dark mode toggle to navbar (case #076),Users working at night would like a dark theme switch saved in local storage. Observed in module build 125.,feature
+200,Form loses description on validation error (case #130),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 129.,bug
+201,Form loses description on validation error (case #185),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 134.,bug
+202,Form loses description on validation error (case #250),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 149.,bug
+203,Allow filtering issues by date range (case #124),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 123.,feature
+204,Pagination Next link skips page two (case #194),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 143.,bug
+205,High memory usage during CSV export (case #057),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 106.,performance
+206,Status badge shows wrong color (case #153),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 102.,bug
+207,Add example curl commands for creating issues (case #010),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 109.,documentation
+208,Add dark mode toggle to navbar (case #016),Users working at night would like a dark theme switch saved in local storage. Observed in module build 115.,feature
+209,Export dashboard summary as PDF (case #065),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 114.,feature
+210,Add Windows setup instructions to README (case #052),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 101.,documentation
+211,Status badge shows wrong color (case #228),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 127.,bug
+212,Slow startup when seeding demo records (case #079),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 128.,performance
+213,Document allowed issue status transitions (case #018),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 117.,documentation
+214,Export button crashes on empty filter (case #032),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 131.",bug
+215,Login fails after session timeout (case #291),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 140.,bug
+216,Add email notifications when assigned (case #093),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 142.,feature
+217,Keyword search lags on long descriptions (case #063),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 112.,performance
+218,Pagination Next link skips page two (case #119),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 118.,bug
+219,Status badge shows wrong color (case #133),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 132.,bug
+220,Add example curl commands for creating issues (case #040),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 139.,documentation
+221,Update API docs with pagination parameters (case #076),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 125.,documentation
+222,Login fails after session timeout (case #046),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 145.,bug
+223,Export button crashes on empty filter (case #057),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 106.",bug
+224,Update API docs with pagination parameters (case #036),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 135.,documentation
+225,Form loses description on validation error (case #200),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 149.,bug
+226,High memory usage during CSV export (case #077),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 126.,performance
+227,Add email notifications when assigned (case #013),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 112.,feature
+228,Stored XSS in issue comment body (case #002),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 101.,security
+229,Status badge shows wrong color (case #193),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 142.,bug
+230,Slow startup when seeding demo records (case #094),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 143.,performance
+231,Add dark mode toggle to navbar (case #096),Users working at night would like a dark theme switch saved in local storage. Observed in module build 145.,feature
+232,Add dark mode toggle to navbar (case #011),Users working at night would like a dark theme switch saved in local storage. Observed in module build 110.,feature
+233,Unauthorized user can delete any issue (case #043),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 142.,security
+234,Fix broken ERD link in architecture docs (case #049),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 148.,documentation
+235,Export button crashes on empty filter (case #252),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 101.",bug
+236,Stored XSS in issue comment body (case #077),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 126.,security
+237,Add dark mode toggle to navbar (case #186),Users working at night would like a dark theme switch saved in local storage. Observed in module build 135.,feature
+238,Dashboard loads slowly with 10000 issues (case #096),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 145.,performance
+239,Allow filtering issues by date range (case #144),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 143.,feature
+240,Add email notifications when assigned (case #168),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 117.,feature
+241,Form loses description on validation error (case #050),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 149.,bug
+242,Status badge shows wrong color (case #148),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 147.,bug
+243,Add email notifications when assigned (case #158),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 107.,feature
+244,Add email notifications when assigned (case #173),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 122.,feature
+245,Export button crashes on empty filter (case #107),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 106.",bug
+246,Add dark mode toggle to navbar (case #131),Users working at night would like a dark theme switch saved in local storage. Observed in module build 130.,feature
+247,Add email notifications when assigned (case #078),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 127.,feature
+248,SQL injection risk in raw search query (case #049),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 148.,security
+249,Fix broken ERD link in architecture docs (case #089),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 138.,documentation
+250,Add dark mode toggle to navbar (case #036),Users working at night would like a dark theme switch saved in local storage. Observed in module build 135.,feature
+251,Add dark mode toggle to navbar (case #056),Users working at night would like a dark theme switch saved in local storage. Observed in module build 105.,feature
+252,High memory usage during CSV export (case #017),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 116.,performance
+253,Dashboard loads slowly with 10000 issues (case #011),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 110.,performance
+254,Optimize N+1 queries on issues list page (case #065),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 114.,performance
+255,Export dashboard summary as PDF (case #150),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 149.,feature
+256,Export button crashes on empty filter (case #102),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 101.",bug
+257,Login fails after session timeout (case #116),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 115.,bug
+258,Support bulk status update on issues list (case #157),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 106.,feature
+259,Allow filtering issues by date range (case #189),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 138.,feature
+260,Add dark mode toggle to navbar (case #101),Users working at night would like a dark theme switch saved in local storage. Observed in module build 100.,feature
+261,Export button crashes on empty filter (case #172),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 121.",bug
+262,Export dashboard summary as PDF (case #140),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 139.,feature
+263,Pagination Next link skips page two (case #044),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 143.,bug
+264,Export button crashes on empty filter (case #087),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 136.",bug
+265,SQL injection risk in raw search query (case #034),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 133.,security
+266,Add email notifications when assigned (case #008),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 107.,feature
+267,Add email notifications when assigned (case #148),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 147.,feature
+268,Pagination Next link skips page two (case #269),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 118.,bug
+269,Password reset link never expires (case #025),Old password reset tokens remain valid even after the user changes their password. Observed in module build 124.,security
+270,Keyword search lags on long descriptions (case #028),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 127.,performance
+271,Form loses description on validation error (case #165),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 114.,bug
+272,Form loses description on validation error (case #295),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 144.,bug
+273,Add dark mode toggle to navbar (case #066),Users working at night would like a dark theme switch saved in local storage. Observed in module build 115.,feature
+274,Document allowed issue status transitions (case #083),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 132.,documentation
+275,Login fails after session timeout (case #156),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 105.,bug
+276,Stored XSS in issue comment body (case #007),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 106.,security
+277,Status badge shows wrong color (case #208),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 107.,bug
+278,SQL injection risk in raw search query (case #019),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 118.,security
+279,High memory usage during CSV export (case #087),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 136.,performance
+280,Session ID is not rotated after login (case #016),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 115.",security
+281,Login fails after session timeout (case #216),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 115.,bug
+282,Document allowed issue status transitions (case #033),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 132.,documentation
+283,Add example curl commands for creating issues (case #020),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 119.,documentation
+284,Export button crashes on empty filter (case #152),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 101.",bug
+285,Add email notifications when assigned (case #188),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 137.,feature
+286,High memory usage during CSV export (case #007),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 106.,performance
+287,Form loses description on validation error (case #210),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 109.,bug
+288,Stored XSS in issue comment body (case #017),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 116.,security
+289,Support bulk status update on issues list (case #147),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 146.,feature
+290,Export dashboard summary as PDF (case #125),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 124.,feature
+291,Pagination Next link skips page two (case #064),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 113.,bug
+292,Password reset link never expires (case #070),Old password reset tokens remain valid even after the user changes their password. Observed in module build 119.,security
+293,Support bulk status update on issues list (case #022),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 121.,feature
+294,Add email notifications when assigned (case #028),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 127.,feature
+295,Add email notifications when assigned (case #073),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 122.,feature
+296,Allow filtering issues by date range (case #069),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 118.,feature
+297,Unauthorized user can delete any issue (case #038),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 137.,security
+298,Password reset link never expires (case #095),Old password reset tokens remain valid even after the user changes their password. Observed in module build 144.,security
+299,Export button crashes on empty filter (case #267),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 116.",bug
+300,Update API docs with pagination parameters (case #026),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 125.,documentation
+301,Allow filtering issues by date range (case #009),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 108.,feature
+302,Support bulk status update on issues list (case #097),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 146.,feature
+303,Login fails after session timeout (case #131),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 130.,bug
+304,Status badge shows wrong color (case #098),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 147.,bug
+305,Login fails after session timeout (case #296),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 145.,bug
+306,Status badge shows wrong color (case #198),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 147.,bug
+307,Fix broken ERD link in architecture docs (case #074),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 123.,documentation
+308,Export button crashes on empty filter (case #262),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 111.",bug
+309,Dashboard loads slowly with 10000 issues (case #081),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 130.,performance
+310,Support bulk status update on issues list (case #167),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 116.,feature
+311,Export button crashes on empty filter (case #177),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 126.",bug
+312,SQL injection risk in raw search query (case #014),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 113.,security
+313,Add example curl commands for creating issues (case #035),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 134.,documentation
+314,Support bulk status update on issues list (case #162),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 111.,feature
+315,Password reset link never expires (case #060),Old password reset tokens remain valid even after the user changes their password. Observed in module build 109.,security
+316,Update API docs with pagination parameters (case #086),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 135.,documentation
+317,Status badge shows wrong color (case #298),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 147.,bug
+318,Add dark mode toggle to navbar (case #051),Users working at night would like a dark theme switch saved in local storage. Observed in module build 100.,feature
+319,SQL injection risk in raw search query (case #004),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 103.,security
+320,Export dashboard summary as PDF (case #120),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 119.,feature
+321,Form loses description on validation error (case #015),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 114.,bug
+322,Dashboard loads slowly with 10000 issues (case #086),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 135.,performance
+323,Fix broken ERD link in architecture docs (case #094),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 143.,documentation
+324,Add dark mode toggle to navbar (case #161),Users working at night would like a dark theme switch saved in local storage. Observed in module build 110.,feature
+325,Session ID is not rotated after login (case #031),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 130.",security
+326,Add dark mode toggle to navbar (case #176),Users working at night would like a dark theme switch saved in local storage. Observed in module build 125.,feature
+327,Allow filtering issues by date range (case #029),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 128.,feature
+328,Add email notifications when assigned (case #143),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 142.,feature
+329,Update API docs with pagination parameters (case #081),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 130.,documentation
+330,Session ID is not rotated after login (case #026),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 125.",security
+331,Form loses description on validation error (case #205),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 104.,bug
+332,Pagination Next link skips page two (case #099),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 148.,bug
+333,Add email notifications when assigned (case #108),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 107.,feature
+334,Update API docs with pagination parameters (case #021),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 120.,documentation
+335,Export button crashes on empty filter (case #117),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 116.",bug
+336,Update API docs with pagination parameters (case #031),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 130.,documentation
+337,Form loses description on validation error (case #180),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 129.,bug
+338,Password reset link never expires (case #085),Old password reset tokens remain valid even after the user changes their password. Observed in module build 134.,security
+339,Status badge shows wrong color (case #103),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 102.,bug
+340,Pagination Next link skips page two (case #114),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 113.,bug
+341,Login fails after session timeout (case #241),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 140.,bug
+342,Add Windows setup instructions to README (case #022),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 121.,documentation
+343,Login fails after session timeout (case #196),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 145.,bug
+344,Session ID is not rotated after login (case #056),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 105.",security
+345,Slow startup when seeding demo records (case #029),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 128.,performance
+346,Export button crashes on empty filter (case #137),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 136.",bug
+347,High memory usage during CSV export (case #072),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 121.,performance
+348,Allow filtering issues by date range (case #169),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 118.,feature
+349,Login fails after session timeout (case #211),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 110.,bug
+350,Document allowed issue status transitions (case #058),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 107.,documentation
+351,Export button crashes on empty filter (case #092),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 141.",bug
+352,Status badge shows wrong color (case #013),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 112.,bug
+353,Export button crashes on empty filter (case #212),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 111.",bug
+354,Login fails after session timeout (case #091),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 140.,bug
+355,Pagination Next link skips page two (case #084),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 133.,bug
+356,Export button crashes on empty filter (case #122),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 121.",bug
+357,Add dark mode toggle to navbar (case #116),Users working at night would like a dark theme switch saved in local storage. Observed in module build 115.,feature
+358,Stored XSS in issue comment body (case #057),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 106.,security
+359,Pagination Next link skips page two (case #209),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 108.,bug
+360,Export button crashes on empty filter (case #287),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 136.",bug
+361,Export button crashes on empty filter (case #182),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 131.",bug
+362,Status badge shows wrong color (case #053),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 102.,bug
+363,Add email notifications when assigned (case #128),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 127.,feature
+364,Optimize N+1 queries on issues list page (case #045),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 144.,performance
+365,Export dashboard summary as PDF (case #050),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 149.,feature
+366,Support bulk status update on issues list (case #112),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 111.,feature
+367,Pagination Next link skips page two (case #184),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 133.,bug
+368,Optimize N+1 queries on issues list page (case #100),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 149.,performance
+369,Export button crashes on empty filter (case #187),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 136.",bug
+370,Status badge shows wrong color (case #158),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 107.,bug
+371,Stored XSS in issue comment body (case #087),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 136.,security
+372,SQL injection risk in raw search query (case #089),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 138.,security
+373,Keyword search lags on long descriptions (case #058),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 107.,performance
+374,Login fails after session timeout (case #076),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 125.,bug
+375,Slow startup when seeding demo records (case #044),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 143.,performance
+376,Export dashboard summary as PDF (case #175),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 124.,feature
+377,Add dark mode toggle to navbar (case #141),Users working at night would like a dark theme switch saved in local storage. Observed in module build 140.,feature
+378,Pagination Next link skips page two (case #019),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 118.,bug
+379,Form loses description on validation error (case #280),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 129.,bug
+380,Export button crashes on empty filter (case #077),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 126.",bug
+381,Allow filtering issues by date range (case #054),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 103.,feature
+382,Pagination Next link skips page two (case #039),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 138.,bug
+383,Fix broken ERD link in architecture docs (case #099),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 148.,documentation
+384,Allow filtering issues by date range (case #129),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 128.,feature
+385,Status badge shows wrong color (case #288),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 137.,bug
+386,SQL injection risk in raw search query (case #029),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 128.,security
+387,Support bulk status update on issues list (case #062),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 111.,feature
+388,Status badge shows wrong color (case #283),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 132.,bug
+389,Export button crashes on empty filter (case #227),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 126.",bug
+390,Optimize N+1 queries on issues list page (case #020),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 119.,performance
+391,Status badge shows wrong color (case #083),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 132.,bug
+392,Form loses description on validation error (case #135),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 134.,bug
+393,Support bulk status update on issues list (case #027),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 126.,feature
+394,Export button crashes on empty filter (case #067),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 116.",bug
+395,Unauthorized user can delete any issue (case #033),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 132.,security
+396,Export button crashes on empty filter (case #002),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 101.",bug
+397,Status badge shows wrong color (case #023),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 122.,bug
+398,Add example curl commands for creating issues (case #070),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 119.,documentation
+399,Update API docs with pagination parameters (case #001),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 100.,documentation
+400,Support bulk status update on issues list (case #107),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 106.,feature
+401,Status badge shows wrong color (case #048),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 147.,bug
+402,Export button crashes on empty filter (case #027),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 126.",bug
+403,Fix broken ERD link in architecture docs (case #009),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 108.,documentation
+404,Keyword search lags on long descriptions (case #008),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 107.,performance
+405,Pagination Next link skips page two (case #259),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 108.,bug
+406,Unauthorized user can delete any issue (case #058),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 107.,security
+407,Export dashboard summary as PDF (case #025),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 124.,feature
+408,Support bulk status update on issues list (case #052),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 101.,feature
+409,Fix broken ERD link in architecture docs (case #084),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 133.,documentation
+410,Optimize N+1 queries on issues list page (case #010),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 109.,performance
+411,High memory usage during CSV export (case #052),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 101.,performance
+412,Status badge shows wrong color (case #108),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 107.,bug
+413,Export dashboard summary as PDF (case #010),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 109.,feature
+414,Form loses description on validation error (case #145),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 144.,bug
+415,Form loses description on validation error (case #140),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 139.,bug
+416,Form loses description on validation error (case #080),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 129.,bug
+417,Add dark mode toggle to navbar (case #126),Users working at night would like a dark theme switch saved in local storage. Observed in module build 125.,feature
+418,Add dark mode toggle to navbar (case #081),Users working at night would like a dark theme switch saved in local storage. Observed in module build 130.,feature
+419,Form loses description on validation error (case #055),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 104.,bug
+420,Fix broken ERD link in architecture docs (case #039),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 138.,documentation
+421,Optimize N+1 queries on issues list page (case #040),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 139.,performance
+422,Pagination Next link skips page two (case #069),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 118.,bug
+423,Pagination Next link skips page two (case #054),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 103.,bug
+424,Export dashboard summary as PDF (case #040),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 139.,feature
+425,Slow startup when seeding demo records (case #009),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 108.,performance
+426,Pagination Next link skips page two (case #284),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 133.,bug
+427,Allow filtering issues by date range (case #119),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 118.,feature
+428,Support bulk status update on issues list (case #042),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 141.,feature
+429,Export dashboard summary as PDF (case #155),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 104.,feature
+430,Slow startup when seeding demo records (case #049),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 148.,performance
+431,Export dashboard summary as PDF (case #035),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 134.,feature
+432,Allow filtering issues by date range (case #114),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 113.,feature
+433,Allow filtering issues by date range (case #014),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 113.,feature
+434,Form loses description on validation error (case #155),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 104.,bug
+435,Add dark mode toggle to navbar (case #061),Users working at night would like a dark theme switch saved in local storage. Observed in module build 110.,feature
+436,Pagination Next link skips page two (case #279),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 128.,bug
+437,Support bulk status update on issues list (case #127),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 126.,feature
+438,Update API docs with pagination parameters (case #071),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 120.,documentation
+439,Document allowed issue status transitions (case #023),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 122.,documentation
+440,Login fails after session timeout (case #146),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 145.,bug
+441,Form loses description on validation error (case #190),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 139.,bug
+442,Login fails after session timeout (case #126),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 125.,bug
+443,Allow filtering issues by date range (case #194),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 143.,feature
+444,Pagination Next link skips page two (case #179),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 128.,bug
+445,Unauthorized user can delete any issue (case #093),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 142.,security
+446,Add Windows setup instructions to README (case #042),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 141.,documentation
+447,Form loses description on validation error (case #260),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 109.,bug
+448,Form loses description on validation error (case #110),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 109.,bug
+449,Login fails after session timeout (case #276),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 125.,bug
+450,High memory usage during CSV export (case #042),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 141.,performance
+451,Stored XSS in issue comment body (case #037),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 136.,security
+452,Pagination Next link skips page two (case #289),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 138.,bug
+453,Allow filtering issues by date range (case #019),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 118.,feature
+454,Allow filtering issues by date range (case #159),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 108.,feature
+455,Form loses description on validation error (case #005),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 104.,bug
+456,Status badge shows wrong color (case #038),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 137.,bug
+457,Export dashboard summary as PDF (case #085),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 134.,feature
+458,Support bulk status update on issues list (case #172),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 121.,feature
+459,Password reset link never expires (case #080),Old password reset tokens remain valid even after the user changes their password. Observed in module build 129.,security
+460,Pagination Next link skips page two (case #154),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 103.,bug
+461,Add dark mode toggle to navbar (case #031),Users working at night would like a dark theme switch saved in local storage. Observed in module build 130.,feature
+462,Allow filtering issues by date range (case #044),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 143.,feature
+463,Optimize N+1 queries on issues list page (case #090),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 139.,performance
+464,Status badge shows wrong color (case #203),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 102.,bug
+465,SQL injection risk in raw search query (case #069),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 118.,security
+466,Status badge shows wrong color (case #123),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 122.,bug
+467,Password reset link never expires (case #010),Old password reset tokens remain valid even after the user changes their password. Observed in module build 109.,security
+468,Support bulk status update on issues list (case #067),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 116.,feature
+469,Add email notifications when assigned (case #043),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 142.,feature
+470,Dashboard loads slowly with 10000 issues (case #056),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 105.,performance
+471,Pagination Next link skips page two (case #134),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 133.,bug
+472,Document allowed issue status transitions (case #063),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 112.,documentation
+473,Status badge shows wrong color (case #268),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 117.,bug
+474,Form loses description on validation error (case #290),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 139.,bug
+475,Pagination Next link skips page two (case #299),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 148.,bug
+476,Support bulk status update on issues list (case #037),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 136.,feature
+477,Keyword search lags on long descriptions (case #018),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 117.,performance
+478,Support bulk status update on issues list (case #197),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 146.,feature
+479,Add email notifications when assigned (case #018),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 117.,feature
+480,Login fails after session timeout (case #021),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 120.,bug
+481,SQL injection risk in raw search query (case #094),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 143.,security
+482,Optimize N+1 queries on issues list page (case #030),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 129.,performance
+483,Export button crashes on empty filter (case #127),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 126.",bug
+484,Export button crashes on empty filter (case #292),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 141.",bug
+485,Add dark mode toggle to navbar (case #156),Users working at night would like a dark theme switch saved in local storage. Observed in module build 105.,feature
+486,Add email notifications when assigned (case #183),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 132.,feature
+487,Export button crashes on empty filter (case #062),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 111.",bug
+488,Export button crashes on empty filter (case #207),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 106.",bug
+489,Login fails after session timeout (case #121),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 120.,bug
+490,Session ID is not rotated after login (case #061),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 110.",security
+491,Add dark mode toggle to navbar (case #046),Users working at night would like a dark theme switch saved in local storage. Observed in module build 145.,feature
+492,Form loses description on validation error (case #035),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 134.,bug
+493,Export dashboard summary as PDF (case #005),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 104.,feature
+494,Login fails after session timeout (case #036),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 135.,bug
+495,Password reset link never expires (case #035),Old password reset tokens remain valid even after the user changes their password. Observed in module build 134.,security
+496,Add dark mode toggle to navbar (case #136),Users working at night would like a dark theme switch saved in local storage. Observed in module build 135.,feature
+497,Export button crashes on empty filter (case #042),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 141.",bug
+498,Login fails after session timeout (case #261),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 110.,bug
+499,Support bulk status update on issues list (case #192),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 141.,feature
+500,SQL injection risk in raw search query (case #009),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 108.,security
+501,Add example curl commands for creating issues (case #025),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 124.,documentation
+502,Fix broken ERD link in architecture docs (case #069),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 118.,documentation
+503,Support bulk status update on issues list (case #137),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 136.,feature
+504,High memory usage during CSV export (case #047),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 146.,performance
+505,Document allowed issue status transitions (case #053),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 102.,documentation
+506,Form loses description on validation error (case #245),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 144.,bug
+507,Form loses description on validation error (case #300),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 149.,bug
+508,Keyword search lags on long descriptions (case #098),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 147.,performance
+509,Form loses description on validation error (case #030),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 129.,bug
+510,Login fails after session timeout (case #161),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 110.,bug
+511,Session ID is not rotated after login (case #096),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 145.",security
+512,SQL injection risk in raw search query (case #054),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 103.,security
+513,Keyword search lags on long descriptions (case #078),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 127.,performance
+514,Status badge shows wrong color (case #223),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 122.,bug
+515,Allow filtering issues by date range (case #004),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 103.,feature
+516,Unauthorized user can delete any issue (case #048),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 147.,security
+517,Pagination Next link skips page two (case #159),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 108.,bug
+518,Allow filtering issues by date range (case #199),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 148.,feature
+519,Dashboard loads slowly with 10000 issues (case #071),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 120.,performance
+520,Status badge shows wrong color (case #293),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 142.,bug
+521,Add dark mode toggle to navbar (case #166),Users working at night would like a dark theme switch saved in local storage. Observed in module build 115.,feature
+522,High memory usage during CSV export (case #067),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 116.,performance
+523,Export dashboard summary as PDF (case #100),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 149.,feature
+524,Status badge shows wrong color (case #003),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 102.,bug
+525,Optimize N+1 queries on issues list page (case #005),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 104.,performance
+526,Pagination Next link skips page two (case #169),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 118.,bug
+527,Add example curl commands for creating issues (case #015),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 114.,documentation
+528,Add example curl commands for creating issues (case #095),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 144.,documentation
+529,Pagination Next link skips page two (case #219),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 118.,bug
+530,Add email notifications when assigned (case #193),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 142.,feature
+531,Stored XSS in issue comment body (case #072),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 121.,security
+532,Password reset link never expires (case #065),Old password reset tokens remain valid even after the user changes their password. Observed in module build 114.,security
+533,Login fails after session timeout (case #171),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 120.,bug
+534,Status badge shows wrong color (case #243),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 142.,bug
+535,High memory usage during CSV export (case #082),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 131.,performance
+536,Login fails after session timeout (case #016),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 115.,bug
+537,Export button crashes on empty filter (case #052),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 101.",bug
+538,Password reset link never expires (case #055),Old password reset tokens remain valid even after the user changes their password. Observed in module build 104.,security
+539,Allow filtering issues by date range (case #154),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 103.,feature
+540,Status badge shows wrong color (case #078),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 127.,bug
+541,Login fails after session timeout (case #256),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 105.,bug
+542,Dashboard loads slowly with 10000 issues (case #006),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 105.,performance
+543,Unauthorized user can delete any issue (case #073),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 122.,security
+544,Status badge shows wrong color (case #188),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 137.,bug
+545,Update API docs with pagination parameters (case #061),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 110.,documentation
+546,Pagination Next link skips page two (case #144),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 143.,bug
+547,Keyword search lags on long descriptions (case #068),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 117.,performance
+548,SQL injection risk in raw search query (case #064),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 113.,security
+549,Dashboard loads slowly with 10000 issues (case #036),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 135.,performance
+550,Form loses description on validation error (case #255),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 104.,bug
+551,Export button crashes on empty filter (case #112),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 111.",bug
+552,Add email notifications when assigned (case #048),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 147.,feature
+553,Add email notifications when assigned (case #113),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 112.,feature
+554,Status badge shows wrong color (case #063),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 112.,bug
+555,Login fails after session timeout (case #101),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 100.,bug
+556,Login fails after session timeout (case #056),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 105.,bug
+557,Allow filtering issues by date range (case #179),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 128.,feature
+558,Add dark mode toggle to navbar (case #121),Users working at night would like a dark theme switch saved in local storage. Observed in module build 120.,feature
+559,Add Windows setup instructions to README (case #002),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 101.,documentation
+560,Add email notifications when assigned (case #063),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 112.,feature
+561,Support bulk status update on issues list (case #142),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 141.,feature
+562,Keyword search lags on long descriptions (case #053),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 102.,performance
+563,Export button crashes on empty filter (case #097),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 146.",bug
+564,Form loses description on validation error (case #195),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 144.,bug
+565,Support bulk status update on issues list (case #117),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 116.,feature
+566,Session ID is not rotated after login (case #086),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 135.",security
+567,Pagination Next link skips page two (case #249),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 148.,bug
+568,Export dashboard summary as PDF (case #185),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 134.,feature
+569,Login fails after session timeout (case #136),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 135.,bug
+570,Password reset link never expires (case #100),Old password reset tokens remain valid even after the user changes their password. Observed in module build 149.,security
+571,Form loses description on validation error (case #220),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 119.,bug
+572,Add Windows setup instructions to README (case #012),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 111.,documentation
+573,Login fails after session timeout (case #286),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 135.,bug
+574,Pagination Next link skips page two (case #244),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 143.,bug
+575,Stored XSS in issue comment body (case #027),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 126.,security
+576,Stored XSS in issue comment body (case #082),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 131.,security
+577,Allow filtering issues by date range (case #039),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 138.,feature
+578,Add Windows setup instructions to README (case #097),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 146.,documentation
+579,Form loses description on validation error (case #070),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 119.,bug
+580,Document allowed issue status transitions (case #098),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 147.,documentation
+581,Login fails after session timeout (case #061),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 110.,bug
+582,Status badge shows wrong color (case #073),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 122.,bug
+583,Status badge shows wrong color (case #008),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 107.,bug
+584,Slow startup when seeding demo records (case #069),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 118.,performance
+585,Login fails after session timeout (case #236),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 135.,bug
+586,Unauthorized user can delete any issue (case #068),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 117.,security
+587,Export button crashes on empty filter (case #022),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 121.",bug
+588,Support bulk status update on issues list (case #047),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 146.,feature
+589,Add example curl commands for creating issues (case #085),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 134.,documentation
+590,Login fails after session timeout (case #231),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 130.,bug
+591,Pagination Next link skips page two (case #254),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 103.,bug
+592,Pagination Next link skips page two (case #124),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 123.,bug
+593,Add email notifications when assigned (case #163),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 112.,feature
+594,Password reset link never expires (case #030),Old password reset tokens remain valid even after the user changes their password. Observed in module build 129.,security
+595,Allow filtering issues by date range (case #149),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 148.,feature
+596,Add example curl commands for creating issues (case #030),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 129.,documentation
+597,Document allowed issue status transitions (case #073),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 122.,documentation
+598,Export dashboard summary as PDF (case #020),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 119.,feature
+599,Login fails after session timeout (case #206),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 105.,bug
+600,Document allowed issue status transitions (case #028),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 127.,documentation
+601,Add Windows setup instructions to README (case #092),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 141.,documentation
+602,Allow filtering issues by date range (case #134),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 133.,feature
+603,Session ID is not rotated after login (case #041),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 140.",security
+604,Add Windows setup instructions to README (case #082),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 131.,documentation
+605,Form loses description on validation error (case #170),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 119.,bug
+606,Unauthorized user can delete any issue (case #063),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 112.,security
+607,Support bulk status update on issues list (case #187),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 136.,feature
+608,Export button crashes on empty filter (case #132),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 131.",bug
+609,Pagination Next link skips page two (case #129),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 128.,bug
+610,Session ID is not rotated after login (case #046),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 145.",security
+611,Login fails after session timeout (case #071),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 120.,bug
+612,Add email notifications when assigned (case #198),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 147.,feature
+613,Status badge shows wrong color (case #088),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 137.,bug
+614,Keyword search lags on long descriptions (case #043),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 142.,performance
+615,Update API docs with pagination parameters (case #091),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 140.,documentation
+616,Export button crashes on empty filter (case #247),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 146.",bug
+617,Form loses description on validation error (case #060),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 109.,bug
+618,Login fails after session timeout (case #246),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 145.,bug
+619,Export dashboard summary as PDF (case #015),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 114.,feature
+620,Support bulk status update on issues list (case #072),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 121.,feature
+621,Update API docs with pagination parameters (case #046),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 145.,documentation
+622,Form loses description on validation error (case #020),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 119.,bug
+623,Session ID is not rotated after login (case #001),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 100.",security
+624,Support bulk status update on issues list (case #032),Let project leads select multiple issues with checkboxes and close them at once. Observed in module build 131.,feature
+625,Fix broken ERD link in architecture docs (case #014),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 113.,documentation
+626,Login fails after session timeout (case #001),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 100.,bug
+627,SQL injection risk in raw search query (case #044),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 143.,security
+628,Unauthorized user can delete any issue (case #053),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 102.,security
+629,Login fails after session timeout (case #166),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 115.,bug
+630,Add email notifications when assigned (case #083),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 132.,feature
+631,Slow startup when seeding demo records (case #014),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 113.,performance
+632,Optimize N+1 queries on issues list page (case #075),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 124.,performance
+633,High memory usage during CSV export (case #012),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 111.,performance
+634,Add Windows setup instructions to README (case #037),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 136.,documentation
+635,Add dark mode toggle to navbar (case #006),Users working at night would like a dark theme switch saved in local storage. Observed in module build 105.,feature
+636,Pagination Next link skips page two (case #109),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 108.,bug
+637,Password reset link never expires (case #020),Old password reset tokens remain valid even after the user changes their password. Observed in module build 119.,security
+638,Status badge shows wrong color (case #183),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 132.,bug
+639,Unauthorized user can delete any issue (case #013),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 112.,security
+640,Add Windows setup instructions to README (case #077),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 126.,documentation
+641,Pagination Next link skips page two (case #004),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 103.,bug
+642,Slow startup when seeding demo records (case #024),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 123.,performance
+643,Export button crashes on empty filter (case #162),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 111.",bug
+644,Add dark mode toggle to navbar (case #146),Users working at night would like a dark theme switch saved in local storage. Observed in module build 145.,feature
+645,Dashboard loads slowly with 10000 issues (case #041),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 140.,performance
+646,Slow startup when seeding demo records (case #099),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 148.,performance
+647,Dashboard loads slowly with 10000 issues (case #061),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 110.,performance
+648,Dashboard loads slowly with 10000 issues (case #016),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 115.,performance
+649,Dashboard loads slowly with 10000 issues (case #046),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 145.,performance
+650,Status badge shows wrong color (case #118),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 117.,bug
+651,Export button crashes on empty filter (case #012),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 111.",bug
+652,Stored XSS in issue comment body (case #067),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 116.,security
+653,Status badge shows wrong color (case #258),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 107.,bug
+654,Stored XSS in issue comment body (case #042),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 141.,security
+655,Export dashboard summary as PDF (case #180),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 129.,feature
+656,Add example curl commands for creating issues (case #060),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 109.,documentation
+657,Add dark mode toggle to navbar (case #091),Users working at night would like a dark theme switch saved in local storage. Observed in module build 140.,feature
+658,Export dashboard summary as PDF (case #095),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 144.,feature
+659,Login fails after session timeout (case #066),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 115.,bug
+660,Update API docs with pagination parameters (case #011),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 110.,documentation
+661,High memory usage during CSV export (case #062),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 111.,performance
+662,Slow startup when seeding demo records (case #064),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 113.,performance
+663,Document allowed issue status transitions (case #043),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 142.,documentation
+664,Export button crashes on empty filter (case #157),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 106.",bug
+665,Status badge shows wrong color (case #113),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 112.,bug
+666,Pagination Next link skips page two (case #049),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 148.,bug
+667,Pagination Next link skips page two (case #094),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 143.,bug
+668,Session ID is not rotated after login (case #006),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 105.",security
+669,Stored XSS in issue comment body (case #022),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 121.,security
+670,Export button crashes on empty filter (case #142),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 141.",bug
+671,Dashboard loads slowly with 10000 issues (case #001),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 100.,performance
+672,Keyword search lags on long descriptions (case #038),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 137.,performance
+673,Allow filtering issues by date range (case #109),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 108.,feature
+674,Unauthorized user can delete any issue (case #098),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 147.,security
+675,Allow filtering issues by date range (case #139),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 138.,feature
+676,SQL injection risk in raw search query (case #099),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 148.,security
+677,Form loses description on validation error (case #270),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 119.,bug
+678,Stored XSS in issue comment body (case #052),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 101.,security
+679,Dashboard loads slowly with 10000 issues (case #076),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 125.,performance
+680,Status badge shows wrong color (case #253),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 102.,bug
+681,Keyword search lags on long descriptions (case #093),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 142.,performance
+682,Export button crashes on empty filter (case #272),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 121.",bug
+683,Export button crashes on empty filter (case #147),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 146.",bug
+684,Export dashboard summary as PDF (case #170),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 119.,feature
+685,Fix broken ERD link in architecture docs (case #059),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 108.,documentation
+686,Add dark mode toggle to navbar (case #106),Users working at night would like a dark theme switch saved in local storage. Observed in module build 105.,feature
+687,Stored XSS in issue comment body (case #012),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 111.,security
+688,Add Windows setup instructions to README (case #072),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 121.,documentation
+689,Status badge shows wrong color (case #218),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 117.,bug
+690,Add email notifications when assigned (case #023),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 122.,feature
+691,Session ID is not rotated after login (case #081),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 130.",security
+692,Export button crashes on empty filter (case #217),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 116.",bug
+693,Status badge shows wrong color (case #068),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 117.,bug
+694,Form loses description on validation error (case #275),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 124.,bug
+695,Add dark mode toggle to navbar (case #111),Users working at night would like a dark theme switch saved in local storage. Observed in module build 110.,feature
+696,Allow filtering issues by date range (case #024),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 123.,feature
+697,Slow startup when seeding demo records (case #084),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 133.,performance
+698,Form loses description on validation error (case #235),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 134.,bug
+699,Status badge shows wrong color (case #058),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 107.,bug
+700,Add email notifications when assigned (case #033),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 132.,feature
+701,Form loses description on validation error (case #225),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 124.,bug
+702,Session ID is not rotated after login (case #071),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 120.",security
+703,Update API docs with pagination parameters (case #056),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 105.,documentation
+704,Export button crashes on empty filter (case #277),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 126.",bug
+705,Allow filtering issues by date range (case #089),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 138.,feature
+706,Allow filtering issues by date range (case #174),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 123.,feature
+707,Status badge shows wrong color (case #168),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 117.,bug
+708,Optimize N+1 queries on issues list page (case #095),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 144.,performance
+709,Stored XSS in issue comment body (case #047),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 146.,security
+710,Login fails after session timeout (case #176),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 125.,bug
+711,Keyword search lags on long descriptions (case #023),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 122.,performance
+712,Fix broken ERD link in architecture docs (case #024),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 123.,documentation
+713,Pagination Next link skips page two (case #074),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 123.,bug
+714,Fix broken ERD link in architecture docs (case #064),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 113.,documentation
+715,Add example curl commands for creating issues (case #100),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 149.,documentation
+716,Pagination Next link skips page two (case #274),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 123.,bug
+717,Add Windows setup instructions to README (case #087),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 136.,documentation
+718,Form loses description on validation error (case #215),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 114.,bug
+719,Allow filtering issues by date range (case #064),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 113.,feature
+720,Export dashboard summary as PDF (case #080),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 129.,feature
+721,Export button crashes on empty filter (case #167),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 116.",bug
+722,Allow filtering issues by date range (case #074),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 123.,feature
+723,Update API docs with pagination parameters (case #051),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 100.,documentation
+724,Export dashboard summary as PDF (case #165),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 114.,feature
+725,High memory usage during CSV export (case #097),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 146.,performance
+726,Slow startup when seeding demo records (case #054),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 103.,performance
+727,Pagination Next link skips page two (case #104),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 103.,bug
+728,Optimize N+1 queries on issues list page (case #080),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 129.,performance
+729,Export button crashes on empty filter (case #082),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 131.",bug
+730,Export button crashes on empty filter (case #297),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 146.",bug
+731,Pagination Next link skips page two (case #234),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 133.,bug
+732,Document allowed issue status transitions (case #078),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 127.,documentation
+733,Export button crashes on empty filter (case #047),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 146.",bug
+734,Export button crashes on empty filter (case #072),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 121.",bug
+735,High memory usage during CSV export (case #022),Loading all issue rows into memory at once causes spikes when exporting large projects. Observed in module build 121.,performance
+736,Export button crashes on empty filter (case #197),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 146.",bug
+737,Stored XSS in issue comment body (case #092),Script tags entered in a comment execute in other users browsers when viewing the issue. Observed in module build 141.,security
+738,Add dark mode toggle to navbar (case #071),Users working at night would like a dark theme switch saved in local storage. Observed in module build 120.,feature
+739,Fix broken ERD link in architecture docs (case #034),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 133.,documentation
+740,Fix broken ERD link in architecture docs (case #044),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 143.,documentation
+741,Add dark mode toggle to navbar (case #001),Users working at night would like a dark theme switch saved in local storage. Observed in module build 100.,feature
+742,Session ID is not rotated after login (case #066),"The session token stays identical before and after authentication, allowing session fixation. Observed in module build 115.",security
+743,Login fails after session timeout (case #081),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 130.,bug
+744,Add email notifications when assigned (case #088),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 137.,feature
+745,Status badge shows wrong color (case #128),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 127.,bug
+746,Password reset link never expires (case #050),Old password reset tokens remain valid even after the user changes their password. Observed in module build 149.,security
+747,Add dark mode toggle to navbar (case #171),Users working at night would like a dark theme switch saved in local storage. Observed in module build 120.,feature
+748,Form loses description on validation error (case #045),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 144.,bug
+749,Login fails after session timeout (case #271),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 120.,bug
+750,Fix broken ERD link in architecture docs (case #019),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 118.,documentation
+751,Add email notifications when assigned (case #053),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 102.,feature
+752,Add email notifications when assigned (case #068),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 117.,feature
+753,Form loses description on validation error (case #100),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 149.,bug
+754,Export dashboard summary as PDF (case #090),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 139.,feature
+755,Form loses description on validation error (case #095),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 144.,bug
+756,Dashboard loads slowly with 10000 issues (case #091),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 140.,performance
+757,Export dashboard summary as PDF (case #045),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 144.,feature
+758,Login fails after session timeout (case #221),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 120.,bug
+759,Form loses description on validation error (case #160),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 109.,bug
+760,Dashboard loads slowly with 10000 issues (case #066),GET /api/stats takes over 4 seconds because queries scan the whole table without index. Observed in module build 115.,performance
+761,Allow filtering issues by date range (case #049),Add start date and end date inputs to filter reports created within a sprint. Observed in module build 148.,feature
+762,Optimize N+1 queries on issues list page (case #085),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 134.,performance
+763,Optimize N+1 queries on issues list page (case #015),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 114.,performance
+764,Pagination Next link skips page two (case #164),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 113.,bug
+765,Export button crashes on empty filter (case #007),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 106.",bug
+766,Form loses description on validation error (case #285),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 134.,bug
+767,Fix broken ERD link in architecture docs (case #004),The markdown link pointing to docs/erd.md returns 404 on the repository home page. Observed in module build 103.,documentation
+768,Export dashboard summary as PDF (case #160),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 109.,feature
+769,Login fails after session timeout (case #226),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 125.,bug
+770,Export dashboard summary as PDF (case #130),Provide a button to download the KPI cards and charts as a printable PDF report. Observed in module build 129.,feature
+771,Keyword search lags on long descriptions (case #088),Filtering issues by text takes 3 seconds per keystroke on slow database connections. Observed in module build 137.,performance
+772,Slow startup when seeding demo records (case #019),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 118.,performance
+773,Update API docs with pagination parameters (case #066),The README and API guide do not explain how limit and offset work on GET /api/issues. Observed in module build 115.,documentation
+774,Slow startup when seeding demo records (case #034),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 133.,performance
+775,Pagination Next link skips page two (case #204),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 103.,bug
+776,Password reset link never expires (case #075),Old password reset tokens remain valid even after the user changes their password. Observed in module build 124.,security
+777,Status badge shows wrong color (case #028),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 127.,bug
+778,Add Windows setup instructions to README (case #017),New developers need PowerShell commands for creating venv and running seed_demo.py. Observed in module build 116.,documentation
+779,Unauthorized user can delete any issue (case #018),Sending a DELETE request without admin role removes records belonging to other teams. Observed in module build 117.,security
+780,Pagination Next link skips page two (case #239),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 138.,bug
+781,Pagination Next link skips page two (case #224),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 123.,bug
+782,Login fails after session timeout (case #096),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 145.,bug
+783,Login fails after session timeout (case #031),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 130.,bug
+784,Status badge shows wrong color (case #033),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 132.,bug
+785,Add email notifications when assigned (case #133),Send an email alert to the assignee whenever a new high priority issue is assigned. Observed in module build 132.,feature
+786,Add example curl commands for creating issues (case #005),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 104.,documentation
+787,Form loses description on validation error (case #090),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 139.,bug
+788,SQL injection risk in raw search query (case #059),Unescaped wildcard characters in keyword search expose internal database error traces. Observed in module build 108.,security
+789,Slow startup when seeding demo records (case #059),Inserting rows one by one with separate commits makes seed_demo.py take too long. Observed in module build 108.,performance
+790,Document allowed issue status transitions (case #093),Clarify in the user guide which status changes are valid from resolved and closed. Observed in module build 142.,documentation
+791,Form loses description on validation error (case #105),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 104.,bug
+792,Optimize N+1 queries on issues list page (case #055),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 104.,performance
+793,Status badge shows wrong color (case #143),Resolved issues still render with the red open badge on the dashboard table. Observed in module build 142.,bug
+794,Pagination Next link skips page two (case #229),Clicking Next from offset 0 jumps directly to offset 40 and misses 20 records. Observed in module build 128.,bug
+795,Login fails after session timeout (case #251),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 100.,bug
+796,Export button crashes on empty filter (case #282),"When no issues match the filter, clicking Export CSV throws an unhandled exception. Observed in module build 131.",bug
+797,Optimize N+1 queries on issues list page (case #060),Rendering assignee names triggers a separate SQL select for every row in the table. Observed in module build 109.,performance
+798,Login fails after session timeout (case #026),Clicking submit after idle timeout shows a 500 server error instead of redirecting to login. Observed in module build 125.,bug
+799,Form loses description on validation error (case #115),Submitting a short title clears the description textarea after returning HTTP 422. Observed in module build 114.,bug
+800,Add example curl commands for creating issues (case #055),Include sample JSON payloads for POST /api/issues and POST /api/users in the docs. Observed in module build 104.,documentation
