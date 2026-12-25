@@ -47,3 +47,10 @@ A modular Python command-line utility that loads software issue records from JSO
 - **Server-Rendered Pages (Jinja2 & Bootstrap 5):** Dashboard (`/`), Issues List & Filters (`/issues`), Issue Detail & Live Comments (`/issues/{id}`), Issue Form (`/issues/new`), and Projects (`/projects`).
 - **Frontend Assets:** `app/templates/`, `app/static/css/app.css`, `app/static/js/` (`api.js`, `dashboard.js`, `issue_detail.js`, `issue_form.js`).
 - **Page Router & Templating:** `app/routers/pages.py`, `app/templating.py`.
+
+## Week 5: Data Science & Applied Machine Learning
+- **Model Evaluation Card:** [docs/model_evaluation.md](docs/model_evaluation.md)
+- **Dataset & Loader:** `data/issues_labeled.csv` (800 labeled reports) and `ml/dataset.py`
+- **Training, Pipelines & Artifacts:** `ml/pipelines.py`, `ml/train.py`, `ml/artifacts/` (`category_model.joblib`, `metrics.json`, `confusion_matrix.png`, `misclassified.csv`)
+- **CLI Prediction & Leakage Demo:** `ml/predict_cli.py`, `ml/leakage_demo.py`, and shared text helper `app/ml/text.py`
+- **ML Dependencies:** [requirements-ml.txt](requirements-ml.txt)
