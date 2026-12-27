@@ -1,6 +1,7 @@
 """Turn every kind of failure into a safe, helpful answer for API clients and browsers."""
 
 import logging
+from urllib.parse import quote
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -62,7 +63,7 @@ def error_page(request: Request, status_code: int, message: str) -> Response:
 def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(LoginRequired)
     def handle_login_required(_request: Request, error: LoginRequired) -> Response:
-        return RedirectResponse(f"/login?next={error.next_path}", status_code=303)
+        return RedirectResponse(f"/login?next={quote(error.next_path)}", status_code=303)
 
     @app.exception_handler(AppError)
     def handle_app_error(request: Request, error: AppError) -> Response:
