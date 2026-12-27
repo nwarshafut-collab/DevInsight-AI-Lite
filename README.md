@@ -54,3 +54,13 @@ A modular Python command-line utility that loads software issue records from JSO
 - **Training, Pipelines & Artifacts:** `ml/pipelines.py`, `ml/train.py`, `ml/artifacts/` (`category_model.joblib`, `metrics.json`, `confusion_matrix.png`, `misclassified.csv`)
 - **CLI Prediction & Leakage Demo:** `ml/predict_cli.py`, `ml/leakage_demo.py`, and shared text helper `app/ml/text.py`
 - **ML Dependencies:** [requirements-ml.txt](requirements-ml.txt)
+
+## Week 6 — Intelligent Systems Integration & Secure Development
+- **Authentication & Access Control**: Implemented Argon2id password hashing, JWT bearer tokens for the API, HttpOnly session cookies for web pages, and role/ownership-based authorization (`admin`, `member`, `viewer`).
+- **AI Insights & Similarity Engine**: Integrated TF-IDF cosine similarity (`SimilarityIndex`) to detect duplicate candidates, suggest related issues, and provide real-time category predictions with confidence scores.
+- **Security Hardening**: Added security response headers, input validation, open-redirect protection (`safe_next_path`), and secret management via `.env` (excluded from version control).
+
+## Known limits
+- **Stateless tokens**: Logging out clears the browser cookie, but an existing JWT remains valid until its expiration time (`access_token_minutes`) because there is no server-side token blocklist.
+- **No rate limiting**: The login and registration endpoints do not currently throttle repeated failed attempts.
+- **Open registration**: Anyone can create a new account through the registration page (assigned the `member` role by default) without admin approval or email verification.
