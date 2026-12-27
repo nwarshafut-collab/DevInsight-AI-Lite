@@ -1,72 +1,120 @@
-# DevInsight AI Lite — Week 1: Python Foundations & Issue Processor
+# DevInsight AI Lite
 
-**Student Name:** nawar ammar
-**GitHub Username:** nwarshafut-collab
+An intelligent software issue tracker. Teams report, track and analyse software issues in one
+place. A lightweight machine learning component suggests a category for each report and points
+out reports that may be duplicates. People always make the final decision.
 
-## Project Overview
-A modular Python command-line utility that loads software issue records from JSON, validates input data, detects duplicates and malformed entries, supports fast ID and keyword search, sorts issues by priority, and prints a summary report.
+**Live demonstration:** <https://DevInsight-AI-Lite-2ngs.onrender.com>
+(on the free plan the first request after a quiet period can take about a minute)
 
-## Project Structure
-- `src/models.py`: Defines the `Issue` class.
-- `src/processor.py`: Contains validation, indexing, search, sorting, and summary functions.
-- `src/main.py`: Entry point handling input/output and workflow execution.
-- `sample-data/issues.json`: Sample dataset containing both valid and intentionally invalid records for testing.
+![CI](https://github.com/nwarshafut-collab/DevInsight-AI-Lite/actions/workflows/ci.yml/badge.svg)
 
-## Setup & Run Instructions
-1. Create a virtual environment:
-   ```bash
-   python -m venv venv
-   ```
-2. Activate the virtual environment:
-   - **Windows:** `venv\Scripts\activate`
-   - **macOS/Linux:** `source venv/bin/activate`
-3. Run the application:
-   ```bash
-   python src/main.py
-   ```
+## Features
 
-## Time Complexity (Big-O) Note
-- **Lookup by Issue ID (`search_by_id`):** Runs in **$O(1)$** average time complexity because issues are indexed into a Python `dict`
+- Issue creation, editing, status tracking, filtering, search and paging
+- Projects, comments and a dashboard that updates without reloading the page
+- Accounts with hashed passwords, a signed login token and access rules
+- A category suggestion with a confidence value while you type (macro F1 0.907 on unseen reports)
+- Related issues and a review page for likely duplicates, using TF-IDF and cosine similarity
+- A documented REST API at `/docs`
+- 105 automated tests with 91 percent coverage, run on every push by GitHub Actions
 
-## Week 2: Requirements and System Design
-- **Software Requirements Specification (SRS):** [docs/SRS.md](docs/SRS.md)
-- **Prioritized Product Backlog & User Stories:** [docs/backlog.md](docs/backlog.md)
-- **Entity-Relationship Diagram (ERD):** [docs/erd.md](docs/erd.md)
-- **System Architecture & Use-Case View:** [docs/architecture.md](docs/architecture.md)
-- **GitHub Project Board:** https://github.com/users/nwarshafut-collab/projects/1
--  (hash table) keyed by `issue_id`, avoiding an $O(n)$ linear scan over the list.
-- **Duplicate Detection (`load_and_validate_issues`):** Uses a Python `set` (`seen_ids`) to check for duplicate IDs in **$O(1)$** average time per record, resulting in **$O(n)$** overall validation time.
+## Technology
 
-## Week 3: Backend API & Relational Database
-- **API & Database Documentation:** [docs/week03-api-docs.md](docs/week03-api-docs.md)
-- **Backend Application:** `app/` (`main.py`, `database.py`, `models.py`, `schemas.py`, `errors.py`, `routers/`, `services/`)
-- **Demo Seeding Script:** `scripts/seed_demo.py` (`python -m scripts.seed_demo --reset`)
-- **Dependencies:** [requirements.txt](requirements.txt)
+| Area | Tools |
+|---|---|
+| Language | Python 3.14 |
+| Backend | FastAPI, Pydantic, SQLAlchemy |
+| Database | SQLite for development, PostgreSQL (Neon) online |
+| Interface | Jinja2, Bootstrap 5, plain JavaScript |
+| Machine learning | scikit-learn, TF-IDF, logistic regression, cosine similarity |
+| Quality | pytest, Ruff, GitHub Actions |
+| Hosting | Render |
 
-## Week 4: Full-Stack Web Application
-- **Server-Rendered Pages (Jinja2 & Bootstrap 5):** Dashboard (`/`), Issues List & Filters (`/issues`), Issue Detail & Live Comments (`/issues/{id}`), Issue Form (`/issues/new`), and Projects (`/projects`).
-- **Frontend Assets:** `app/templates/`, `app/static/css/app.css`, `app/static/js/` (`api.js`, `dashboard.js`, `issue_detail.js`, `issue_form.js`).
-- **Page Router & Templating:** `app/routers/pages.py`, `app/templating.py`.
+## Run it on your computer
 
-## Week 5: Data Science & Applied Machine Learning
-- **Model Evaluation Card:** [docs/model_evaluation.md](docs/model_evaluation.md)
-- **Dataset & Loader:** `data/issues_labeled.csv` (800 labeled reports) and `ml/dataset.py`
-- **Training, Pipelines & Artifacts:** `ml/pipelines.py`, `ml/train.py`, `ml/artifacts/` (`category_model.joblib`, `metrics.json`, `confusion_matrix.png`, `misclassified.csv`)
-- **CLI Prediction & Leakage Demo:** `ml/predict_cli.py`, `ml/leakage_demo.py`, and shared text helper `app/ml/text.py`
-- **ML Dependencies:** [requirements-ml.txt](requirements-ml.txt)
+You need Python 3.14 or newer and Git.
 
-## Week 6 — Intelligent Systems Integration & Secure Development
-- **Authentication & Access Control**: Implemented Argon2id password hashing, JWT bearer tokens for the API, HttpOnly session cookies for web pages, and role/ownership-based authorization (`admin`, `member`, `viewer`).
-- **AI Insights & Similarity Engine**: Integrated TF-IDF cosine similarity (`SimilarityIndex`) to detect duplicate candidates, suggest related issues, and provide real-time category predictions with confidence scores.
-- **Security Hardening**: Added security response headers, input validation, open-redirect protection (`safe_next_path`), and secret management via `.env` (excluded from version control).
+```bash
+git clone https://github.com/nwarshafut-collab/DevInsight-AI-Lite.git
+cd DevInsight-AI-Lite
+python -m venv .venv
+source .venv/Scripts/activate       # Git Bash on Windows
+# source .venv/bin/activate         # macOS and Linux
+pip install -r requirements-dev.txt
+cp .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(48))"   # paste the result as SECRET_KEY in .env
+python -m scripts.seed_demo --reset
+uvicorn app.main:app --reload
+```
+
+Open <http://127.0.0.1:8000> and log in as `admin@devinsight.example` with the password
+`Training#2026`. These demonstration accounts exist only on your computer unless you create them
+elsewhere.
+
+## Configuration
+
+Settings are read from environment variables, or from a local `.env` file that is never committed.
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `ENVIRONMENT` | `development`, `test` or `production` | `development` |
+| `DATABASE_URL` | SQLite path or PostgreSQL URL | `sqlite:///./devinsight.db` |
+| `SECRET_KEY` | Signs login tokens. Required in production, at least 32 characters | development value |
+| `ACCESS_TOKEN_MINUTES` | How long a login stays valid | `120` |
+| `SEED_PASSWORD` | Password for demonstration accounts. Required in production | `Training#2026` |
+| `LOG_LEVEL` | Logging detail | `INFO` |
+
+## Common tasks
+
+```bash
+pytest --cov --cov-report=term-missing     # run the tests
+ruff check .                               # check code style and common mistakes
+python -m ml.train                         # retrain and re-evaluate the model
+python -m ml.evaluate_similarity           # choose the duplicate threshold from labeled pairs
+```
+
+## Project structure
+
+| Path | Purpose |
+|---|---|
+| `app/main.py` | Creates the application and connects its parts |
+| `app/config.py` | Settings from the environment |
+| `app/database.py` | Engine and sessions |
+| `app/models.py` | Tables |
+| `app/schemas.py` | Validation of data entering and leaving the API |
+| `app/security.py` | Password hashing and login tokens |
+| `app/deps.py` | Shared dependencies: database session, current user, model |
+| `app/services/` | Business rules |
+| `app/routers/` | HTTP endpoints and pages |
+| `app/ml/` | Using the trained model at run time |
+| `app/templates/`, `app/static/` | The web interface |
+| `ml/` | Training and evaluating models, offline |
+| `data/` | Prepared datasets |
+| `tests/` | Automated tests |
+| `docs/` | SRS, architecture, schema, API, model evaluation, test report, defect log, deployment |
+| `issue_tool/` | The command line utility from Chapter 1 |
+
+## Documentation
+
+- [Software requirements specification](docs/SRS.md)
+- [Product backlog](docs/backlog.md)
+- [Architecture](docs/architecture.md)
+- [Database schema](docs/erd.md)
+- [API reference](docs/api.md)
+- [Model evaluation](docs/model_evaluation.md)
+- [Test report](docs/test_report.md)
+- [Defect log](docs/defect_log.md)
+- [Deployment guide](docs/deployment.md)
 
 ## Known limits
-- **Stateless tokens**: Logging out clears the browser cookie, but an existing JWT remains valid until its expiration time (`access_token_minutes`) because there is no server-side token blocklist.
-- **No rate limiting**: The login and registration endpoints do not currently throttle repeated failed attempts.
-- **Open registration**: Anyone can create a new account through the registration page (assigned the `member` role by default) without admin approval or email verification.
 
-## Week 7 — Testing, CI/CD, and Cloud Deployment
-- **Live URL**: https://devinsight-ai-lite-2ngs.onrender.com
-- **Automated Testing & Coverage**: Added an automated test suite with `pytest` (97 tests passing, >90% line coverage) covering authentication, role-based access control, AI similarity/insights, health checks, and web pages.
-- **CI Pipeline (GitHub Actions)**: Configured `.github/workflows/ci.yml` to automatically run `ruff check` and `pytest --cov` on every push and pull request.
-- **Cloud Deployment**: Deployed the FastAPI application to Render backed by a managed Neon PostgreSQL database, with structured JSON request logging, `/healthz` and `/readyz` probes, and environment-based secrets.
+Free hosting sleeps when idle. Login attempts are not rate limited yet. A logged-out token stays valid
+until it expires, because tokens are not stored on the server. Duplicate detection compares words,
+not meaning.
+
+## Team
+
+| Member | Main responsibilities | GitHub |
+|---|---|---|
+| Marah | Full-stack integration, defect fixes (D1-D6), testing, CI/CD & deployment | @nwarshafut-collab |
