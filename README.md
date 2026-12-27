@@ -66,7 +66,7 @@ A modular Python command-line utility that loads software issue records from JSO
 - **Open registration**: Anyone can create a new account through the registration page (assigned the `member` role by default) without admin approval or email verification.
 
 ## Week 7 — Testing, CI/CD, and Cloud Deployment
-- **Live URL**: https://onrender.com
+- **Live URL**: https://devinsight-ai-lite-2ngs.onrender.com
 - **Automated Testing & Coverage**: Added an automated test suite with `pytest` (97 tests passing, >90% line coverage) covering authentication, role-based access control, AI similarity/insights, health checks, and web pages.
 - **CI Pipeline (GitHub Actions)**: Configured `.github/workflows/ci.yml` to automatically run `ruff check` and `pytest --cov` on every push and pull request.
 - **Cloud Deployment**: Deployed the FastAPI application to Render backed by a managed Neon PostgreSQL database, with structured JSON request logging, `/healthz` and `/readyz` probes, and environment-based secrets.
