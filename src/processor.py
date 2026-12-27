@@ -2,11 +2,13 @@
 
 import json
 from pathlib import Path
+
 from models import Issue
 
 VALID_PRIORITIES = {"High", "Medium", "Low"}
 VALID_STATUSES = {"Open", "Closed"}
 PRIORITY_RANK = {"High": 1, "Medium": 2, "Low": 3}
+
 
 def load_and_validate_issues(file_path: Path) -> tuple[list[Issue], list[str]]:
     """Load issues from a JSON file and separate valid records from invalid ones."""
@@ -62,22 +64,27 @@ def load_and_validate_issues(file_path: Path) -> tuple[list[Issue], list[str]]:
 
     return valid_issues, errors
 
+
 def build_issue_index(issues: list[Issue]) -> dict[str, Issue]:
     """Build a dictionary mapping issue_id -> Issue for O(1) lookup."""
     return {issue.issue_id: issue for issue in issues}
 
+
 def search_by_id(issue_index: dict[str, Issue], issue_id: str) -> Issue | None:
     """Find an issue by its ID in O(1) average time."""
     return issue_index.get(issue_id.strip())
+
 
 def search_by_keyword(issues: list[Issue], keyword: str) -> list[Issue]:
     """Return all issues whose title contains the given keyword (case-insensitive)."""
     term = keyword.strip().lower()
     return [issue for issue in issues if term in issue.title.lower()]
 
+
 def sort_by_priority(issues: list[Issue]) -> list[Issue]:
     """Return a new list of issues sorted from High to Low priority."""
     return sorted(issues, key=lambda issue: PRIORITY_RANK.get(issue.priority, 99))
+
 
 def generate_summary(valid_issues: list[Issue], errors: list[str]) -> dict[str, int]:
     """Compute summary counts for valid and rejected issue records."""

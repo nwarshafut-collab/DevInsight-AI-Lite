@@ -1,5 +1,6 @@
 """Data models for representing software issues."""
 
+
 class Issue:
     """Represents a single software issue record."""
 

@@ -1,6 +1,7 @@
 """Entry point for the DevInsight AI Lite issue processor."""
 
 from pathlib import Path
+
 from processor import (
     build_issue_index,
     generate_summary,
@@ -9,6 +10,7 @@ from processor import (
     search_by_keyword,
     sort_by_priority,
 )
+
 
 def main() -> None:
     """Run the issue validation, search, sort, and summary workflow."""
@@ -43,6 +45,7 @@ def main() -> None:
     summary = generate_summary(valid_issues, errors)
     for key, value in summary.items():
         print(f"  {key}: {value}")
+
 
 if __name__ == "__main__":
     main()
