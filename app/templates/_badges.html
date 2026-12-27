@@ -1,4 +1,17 @@
-{% macro status_badge(status) -%}{{ STATUS_LABELS.get(status, status) }}{%- endmacro %}
-{% macro priority_badge(priority) -%}{{ PRIORITY_LABELS.get(priority, priority) }}{%- endmacro %}
-{% macro category_badge(category) -%}{{ CATEGORY_LABELS.get(category, category) }}{%- endmacro %}
-{% macro field_error(errors, name) -%}{% if errors and errors.get(name) %}{{ errors.get(name) }}{% endif %}{%- endmacro %}
+{# Small reusable pieces. A macro is a function that returns HTML. #}
+
+{% macro status_badge(status) %}
+<span class="badge badge-status-{{ status }}">{{ STATUS_LABELS[status] }}</span>
+{% endmacro %}
+
+{% macro priority_badge(priority) %}
+<span class="badge badge-priority-{{ priority }}">{{ PRIORITY_LABELS[priority] }}</span>
+{% endmacro %}
+
+{% macro category_badge(category) %}
+<span class="badge text-bg-light border">{{ CATEGORY_LABELS[category] }}</span>
+{% endmacro %}
+
+{% macro field_error(errors, name) %}
+{% if errors.get(name) %}<div class="invalid-feedback d-block">{{ errors[name] }}</div>{% endif %}
+{% endmacro %}

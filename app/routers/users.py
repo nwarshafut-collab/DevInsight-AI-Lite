@@ -1,22 +1,15 @@
-"""API router for users."""
+"""REST endpoints for users."""
 
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
-from app.database import get_db
-from app.schemas import UserCreate, UserOut
-from app.services import issues as service
+from fastapi import APIRouter
 
-router = APIRouter(prefix="/api/users", tags=["users"])
+from app.deps import CurrentUser, DbSession
+from app.schemas import UserBrief
+from app.services import users as service
 
-@router.post("", response_model=UserOut, status_code=201)
-def create_user(data: UserCreate, db: Session = Depends(get_db)):
-    try:
-        return service.create_user(db, data)
-    except IntegrityError as exc:
-        db.rollback()
-        raise HTTPException(status_code=409, detail="Email already registered") from exc
+router = APIRouter(prefix="/api/users", tags=["Users"])
 
-@router.get("", response_model=list[UserOut])
-def list_users(db: Session = Depends(get_db)):
+
+@router.get("", response_model=list[UserBrief], summary="List users (names only)")
+def list_users(db: DbSession, _user: CurrentUser):
+    # Privacy: colleagues need names to assign work, not each other's e-mail addresses.
     return service.list_users(db)

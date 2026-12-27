@@ -1,28 +1,129 @@
 {% extends "base.html" %}
 {% from "_badges.html" import status_badge, priority_badge, category_badge %}
 {% block title %}#{{ issue.id }} {{ issue.title }} | DevInsight AI Lite{% endblock %}
+
 {% block content %}
-Issues#{{ issue.id }}
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb small">
+    <li class="breadcrumb-item"><a href="/issues">Issues</a></li>
+    <li class="breadcrumb-item active" aria-current="page">#{{ issue.id }}</li>
+  </ol>
+</nav>
 
-{{ issue.title }}{{ status_badge(issue.status) }}{{ priority_badge(issue.priority) }}{{ category_badge(issue.category) }}
-EditDelete
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-2">{{ issue.title }}</h1>
+    <div class="d-flex flex-wrap gap-1">
+      {{ status_badge(issue.status) }}
+      {{ priority_badge(issue.priority) }}
+      {{ category_badge(issue.category) }}
+    </div>
+  </div>
+  <div class="d-flex gap-2">
+    {% if can_change %}<a class="btn btn-outline-secondary btn-sm" href="/issues/{{ issue.id }}/edit">Edit</a>{% endif %}
+    {% if current_user.role == 'admin' %}
+    <form method="post" action="/issues/{{ issue.id }}/delete" id="delete-form">
+      <button class="btn btn-outline-danger btn-sm" type="submit">Delete</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
 
+{% if issue.duplicate_of_id %}
+<div class="alert alert-secondary" role="status">Closed as a duplicate of
+  <a href="/issues/{{ issue.duplicate_of_id }}">#{{ issue.duplicate_of_id }}</a>.</div>
+{% endif %}
 
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h6">Description</h2>
+        <p class="mb-0 issue-description">{{ issue.description }}</p>
+      </div>
+    </div>
 
-Description{{ issue.description or 'No description provided.' }}
-Comments
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h6">Comments</h2>
+        <div id="comments" data-issue-id="{{ issue.id }}">
+          {% for comment in issue.comments %}
+          <div class="comment border-top py-2">
+            <div class="small text-body-secondary">{{ comment.author.full_name }}, {{ comment.created_at | datetime }}</div>
+            <div class="comment-body">{{ comment.body }}</div>
+          </div>
+          {% else %}
+          <p class="text-body-secondary small mb-0" id="no-comments">No comments yet.</p>
+          {% endfor %}
+        </div>
 
-Comment as{% for u in users %}{{ u.full_name }}{% endfor %}
-Comment
-Add comment
+        <form class="mt-3" id="comment-form">
+          <label class="form-label small" for="comment-body">Add a comment as {{ current_user.full_name }}</label>
+          <textarea class="form-control form-control-sm" id="comment-body" rows="2" required maxlength="2000"></textarea>
+          <button class="btn btn-primary btn-sm mt-2" type="submit">Add comment</button>
+          <span class="text-danger small ms-2" id="comment-error" role="alert"></span>
+        </form>
+      </div>
+    </div>
+  </div>
 
-{% for c in comments %}{{ c.author.full_name }} • {{ c.created_at | datetime }}{{ c.body }}{% else %}No comments yet.{% endfor %}
+  <div class="col-lg-4">
+    {% if can_change %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h6">Change status</h2>
+        <div class="d-grid gap-2" id="status-actions">
+          {% for next_status in transitions %}
+          <button class="btn btn-outline-primary btn-sm" type="button" data-status="{{ next_status }}">Move to {{ STATUS_LABELS[next_status] }}</button>
+          {% endfor %}
+        </div>
+        <div class="text-danger small mt-2" id="status-error" role="alert"></div>
+      </div>
+    </div>
+    {% endif %}
 
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h6">Details</h2>
+        <dl class="row small mb-0">
+          <dt class="col-5">Project</dt><dd class="col-7">{{ issue.project.key }}: {{ issue.project.name }}</dd>
+          <dt class="col-5">Reported by</dt><dd class="col-7">{{ issue.reporter.full_name }}</dd>
+          <dt class="col-5">Assignee</dt><dd class="col-7">{{ issue.assignee.full_name if issue.assignee else 'Unassigned' }}</dd>
+          <dt class="col-5">Created</dt><dd class="col-7">{{ issue.created_at | datetime }}</dd>
+          <dt class="col-5">Updated</dt><dd class="col-7">{{ issue.updated_at | datetime }}</dd>
+          {% if issue.predicted_category %}
+          <dt class="col-5">AI suggested</dt>
+          <dd class="col-7 mb-0">{{ CATEGORY_LABELS[issue.predicted_category] }} ({{ '%.0f' | format(issue.prediction_confidence * 100) }}%)</dd>
+          {% endif %}
+        </dl>
+      </div>
+    </div>
 
-
-Change status{% for ns in transitions %}Move to {{ STATUS_LABELS.get(ns, ns) }}{% endfor %}
-DetailsProject{{ issue.project.key }}Reported by{{ issue.reporter.full_name }}Assignee{{ issue.assignee.full_name if issue.assignee else 'Unassigned' }}Created{{ issue.created_at | datetime }}Updated{{ issue.updated_at | datetime }}
-
-
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h6">Related issues</h2>
+        {% if related %}
+        <ul class="list-unstyled small mb-0" id="related-issues">
+          {% for item in related %}
+          <li class="mb-2">
+            <a class="text-decoration-none" href="/issues/{{ item.id }}">#{{ item.id }} {{ item.title }}</a>
+            <div class="text-body-secondary">similarity {{ '%.2f' | format(item.score) }}, {{ STATUS_LABELS[item.status] }}</div>
+            {% if can_change and not issue.duplicate_of_id and item.project_key == issue.project.key %}
+            <button class="btn btn-link btn-sm p-0 mark-duplicate" type="button" data-original-id="{{ item.id }}">Close this issue as a duplicate of #{{ item.id }}</button>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="small text-body-secondary mb-0">No similar issues found.</p>
+        {% endif %}
+        <div class="text-danger small mt-2" id="duplicate-error" role="alert"></div>
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock %}
-{% block scripts %}{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/issue_detail.js') }}"></script>
+{% endblock %}

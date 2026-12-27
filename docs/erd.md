@@ -1,6 +1,4 @@
-# Entity-Relationship Diagram (ERD) — DevInsight AI Lite
-
-## Entities, Keys, and Relationships
+# Entity relationship diagram
 
 ```mermaid
 erDiagram
@@ -13,42 +11,50 @@ erDiagram
 
     USERS {
         int id PK
-        string username
-        string email
+        string full_name
+        string email UK
+        string password_hash
         string role
         datetime created_at
     }
-
     PROJECTS {
         int id PK
+        string key UK
         string name
-        string description
+        text description
         datetime created_at
     }
-
     ISSUES {
         int id PK
+        int project_id FK
+        int reporter_id FK
+        int assignee_id FK
+        int duplicate_of_id FK
         string title
-        string description
+        text description
         string category
         string priority
         string status
-        int reporter_id FK
-        int assignee_id FK
-        int project_id FK
-        int duplicate_of_id FK
+        string predicted_category
+        float prediction_confidence
         datetime created_at
+        datetime updated_at
     }
-
     COMMENTS {
         int id PK
-        string body
         int issue_id FK
         int author_id FK
+        text body
         datetime created_at
     }
 ```
 
-## Design Notes
-- **`assignee_id` is optional (`|o--o{`)**: A newly reported issue often has no owner until triaged.
-- **`duplicate_of_id` is optional (`|o--o{`)**: Allows linking duplicate bug reports back to an original issue without deleting historical data.
+## Decisions
+
+- **Category, priority and status are text columns with CHECK constraints**, not separate
+  tables. The values rarely change and have no attributes of their own.
+- **`assignee_id` may be empty**, because a new issue often has no owner yet.
+- **`predicted_category` is stored beside `category`**, so the team can measure how often
+  people agree with the model.
+- **Deleting an issue deletes its comments**, because a comment has no meaning alone.
+- **A project with issues cannot be deleted**, because that would silently destroy history.

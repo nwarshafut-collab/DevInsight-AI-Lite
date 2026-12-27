@@ -1,29 +1,65 @@
-# Prioritized Product Backlog — DevInsight AI Lite
+# Product backlog
 
-## Epic: Issue Tracking & Triage
+Stories are ordered by value. Each one becomes a GitHub issue on the project board.
 
-**US-1: Report an issue.** As a reporter, I want to submit a new issue with a title, description, category, and priority, so that the team can track and resolve it.
-- Given I am a logged-in user on the new issue form, when I submit valid issue details, then the system saves the issue and returns HTTP 201 with the created record.
-- Given I submit an issue with an empty title or invalid priority, when the server validates the request, then it rejects the submission with HTTP 422 and a clear error detail.
+## Epic: Track issues
 
-**US-2: Find and filter issues.** As a user, I want to search issues by keyword and filter by status or priority in pages of 20 items, so that I can quickly locate relevant work.
-- Given there are matching issues in the database, when I filter by status or search a keyword, then the system returns only the matching records.
-- Given more than 20 matches exist, when I open the issue list, then I see one page of 20 items and navigation links to move between pages.
+**US-1: Report an issue.** As a team member, I want to report an issue with a title and
+description, so that the problem is recorded and not forgotten.
 
-**US-3: Track progress.** As an assignee, I want to update an issue's status (`open`, `in_progress`, `resolved`, `closed`), so that everyone can see where it stands.
-- Given I am the assignee or reporter of an issue, when I change its status to `in_progress`, then the updated status is saved and visible to all users.
-- Given I am neither the reporter nor the assignee, when I try to edit an issue, then I am refused with HTTP 403.
+- Given I am logged in, when I submit a valid form, then the issue is saved with status open and I am its reporter.
+- Given a title shorter than 5 characters, when I submit, then I see an error next to the field and my typing is kept.
 
-## Epic: Collaboration & Organization
+**US-2: Find issues.** As a team member, I want to filter and search issues, so that I can find what matters quickly.
 
-**US-4: Discuss an issue.** As a team member, I want to post comments on an issue, so that we can share debugging notes and updates.
-- Given an existing issue ID, when I post a non-empty comment, then the comment is attached to the issue with my user ID and timestamp.
+- Given issues in several statuses, when I choose status open, then only open issues are listed.
+- Given a search word, when I apply it, then I see issues containing it in the title or description, ignoring case.
+- Given more than 20 matches, when I open the list, then I see one page and links to move between pages.
 
-**US-5: Group issues by project.** As a project lead, I want to assign issues to specific projects, so that work across multiple repositories stays organized.
-- Given a valid project ID, when I create or update an issue with that project ID, then the issue appears under that project's backlog.
+**US-3: Track progress.** As an assignee, I want to move an issue through its statuses, so that everyone can see where it stands.
 
-## Epic: AI Assistance
+- Given an open issue, when I choose In progress, then its status changes without losing the page.
+- Given a resolved issue, when an API client asks for open, then the request is refused with a clear message.
 
-**US-6: AI category and priority suggestion.** As a reporter, I want the system to suggest a category and priority from my issue description, so that triage is faster.
-- Given I enter an issue title and description and click analyze, when the model responds with a confidence score of 0.70 or higher, then the suggested category and priority are pre-filled.
-- Given the model responds with a confidence score below 0.70, when the suggestion is displayed, then the UI labels it as low confidence and lets me choose a different category manually.
+**US-4: Discuss an issue.** As a team member, I want to comment on an issue, so that the discussion stays with the work.
+
+- Given an issue, when I add a comment, then it appears at once with my name and the time.
+
+## Epic: Understand the work
+
+**US-5: See the big picture.** As a team lead, I want a dashboard, so that I can see the state of a project at a glance.
+
+- Given several projects, when I choose one, then the numbers change without a full page reload.
+
+## Epic: Intelligent assistance
+
+**US-6: Get a category suggestion.** As a reporter, I want a suggested category while I type, so that reports are classified consistently.
+
+- Given at least 15 characters of text, when I pause typing, then a suggested category and its confidence appear.
+- Given a suggestion with low confidence, then the page says the model is unsure.
+- Given any suggestion, then I can still choose a different category.
+
+**US-7: Avoid duplicates.** As a reporter, I want to see similar existing issues, so that I do not report the same problem twice.
+
+- Given an existing similar issue, when I describe the same problem, then it is listed with a similarity score.
+
+**US-8: Clean up duplicates.** As a maintainer, I want to review likely duplicate pairs, so that one problem has one record.
+
+- Given a duplicate pair, when I close one as a duplicate of the other, then it is closed, linked, and a comment records why.
+
+## Epic: Accounts and safety
+
+**US-9: Have my own account.** As a user, I want to log in, so that my actions carry my name.
+
+- Given a wrong password or an unknown e-mail, when I log in, then I see the same message for both.
+
+**US-10: Protect the work.** As an administrator, I want only the right people to change things, so that the data can be trusted.
+
+- Given I am neither the reporter nor the assignee, when I try to edit an issue, then I am refused.
+- Given I am not an administrator, when I try to delete an issue, then I am refused.
+
+## Epic: Delivery
+
+**US-11: Trust every change.** As a developer, I want tests to run on every pull request, so that mistakes are caught before they reach users.
+
+**US-12: See it online.** As a stakeholder, I want a public address for the application, so that I can try it without installing anything.
